@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault Lab</title>
+  <title>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault (Live Testnet + Nautilus)</title>
   <style>
     :root {
       --bg: #070b14; --panel: #0f172a; --panel2: #151f38; --border: #253459;
@@ -13,34 +13,40 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top center, #0e2e36 0%, var(--bg) 52%); color: var(--text); line-height: 1.55; }
     header { padding: 34px 24px 24px; border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.9); }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
     .badge.green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.45); }
+    .badge.live { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.5); }
     h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin: 0; max-width: 820px; font-size: 15px; }
+    .sub { color: var(--muted); margin: 0; max-width: 860px; font-size: 15px; }
     .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
     .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
     .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .metric .v { font-size: 21px; font-weight: 800; color: #fff; margin-top: 2px; }
     .metric .s { font-size: 12px; color: #86efac; }
-    main { max-width: 1120px; margin: 24px auto 52px; padding: 0 24px; }
+    main { max-width: 1140px; margin: 24px auto 52px; padding: 0 24px; }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .panel { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .panel.live-panel { border-color: rgba(56,189,248,0.55); background: linear-gradient(180deg, rgba(16,32,58,0.96), var(--panel2)); }
     h2 { margin: 0 0 8px; font-size: 20px; }
+    h3 { margin: 14px 0 6px; font-size: 15px; color: #cbd5e1; }
     p.desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
-    .box { font-family: var(--mono); font-size: 12px; background: #0a1020; border: 1px solid #1e2d4f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 10px; margin-bottom: 4px; text-transform: uppercase; }
-    input { width: 100%; background: #0a1020; border: 1px solid #293c66; border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 13.5px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .box { font-family: var(--mono); font-size: 12px; background: #0a1020; border: 1px solid #1e2d4f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; word-break: break-all; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 10px; margin-bottom: 4px; text-transform: uppercase; }
+    input, select { width: 100%; background: #0a1020; border: 1px solid #293c66; border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 13px; font-family: var(--mono); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
     .btn { border: none; border-radius: 8px; padding: 9px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--accent); color: #051324; }
+    .btn:hover { filter: brightness(1.08); }
     .btn.ok { background: var(--ok); color: #03210e; }
     .btn.bad { background: var(--bad); color: #fff; }
     .btn.warn { background: var(--warn); color: #1f1302; }
     .btn.purple { background: var(--violet); color: #fff; }
     .btn.sec { background: #1e2d4f; color: #e2e8f0; }
-    .console { background: #060a13; border: 1px solid #1e2d4f; border-radius: 12px; padding: 13px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 250px; overflow-y: auto; margin-top: 12px; }
+    .console { background: #060a13; border: 1px solid #1e2d4f; border-radius: 12px; padding: 13px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 280px; overflow-y: auto; margin-top: 12px; word-break: break-word; }
     .okt { color: #86efac; } .badt { color: #fca5a5; } .infot { color: #7dd3fc; } .warnt { color: #fde68a; }
+    .pill-status { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #0a1020; border: 1px solid #1e2d4f; color: #cbd5e1; }
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 20px; border-top: 1px solid var(--border); }
     a { color: var(--accent); }
   </style>
@@ -51,26 +57,116 @@
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
       <span class="badge green">2 / 2 Byte-for-Byte Verified on ergo-6.0.3.jar</span>
-      <span class="badge">Seedless 2-of-3 Recovery · 1-Block Veto · AI-Agent Daily Cap · MIT</span>
+      <span class="badge live">LIVE Ergo Testnet + Nautilus EIP-12 Connected</span>
+      <span class="badge">Pure-JS Sigma SDK Verified 14/14 vs Scala · MIT</span>
     </div>
     <h1>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault</h1>
     <p class="sub">
-      Simulate losing your seed phrase and recovering a 100 ERG smart wallet via 2-of-3 time-locked guardians (with 1-block Owner Veto against rogue collusion!), plus cap mobile/AI-agent hot-key spending inside <code>DailyLimitVault</code> (<code>284 B</code>).
+      Simulate losing your seed phrase and recovering a 100 ERG smart wallet via 2-of-3 time-locked guardians (with 1-block Owner Veto against rogue collusion!), cap hot/AI-agent spending inside <code>DailyLimitVault</code> (<code>284 B</code>), and <strong>deploy real boxes directly onto Ergo Testnet via Nautilus EIP-12</strong>!
     </p>
     <div class="metrics">
       <div class="metric"><div class="k">SocialRecoveryWallet</div><div class="v">444 B · 0.15%</div><div class="s">2-of-3 timelock · zero instant theft</div></div>
       <div class="metric"><div class="k">1-Block Owner Veto</div><div class="v">588 cost (0.06%)</div><div class="s">Cancels rogue recovery immediately</div></div>
-      <div class="metric"><div class="k">0-Sig Key Finalize</div><div class="v">328 cost (0.03%)</div><div class="s">0 B proof after 3-day timelock</div></div>
       <div class="metric"><div class="k">DailyLimitVault</div><div class="v">284 B · 0.06%</div><div class="s">5 ERG/24h cap + Cold Master override</div></div>
+      <div class="metric"><div class="k">Live Ergo Testnet</div><div class="v" id="liveHeightMetric">Connecting…</div><div class="s" id="liveSourceMetric">api-testnet.ergoplatform.com</div></div>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- LIVE TESTNET + NAUTILUS EIP-12 PANEL -->
+  <section class="panel live-panel">
+    <h2>Live Ergo Testnet &amp; Nautilus EIP-12 Deployment (Zero Backend · Testnet Safety Guard)</h2>
+    <p class="desc">
+      Powered by <code>ergo-testnet-kit.js</code> (proven <strong>14/14 byte-for-byte</strong> against Scala <code>sigma-state 6.0.3</code> in CI).
+      Inspect live Testnet UTXOs at both verified P2S contract addresses, build exact Sigma v6 EIP-12 lock transactions, export offline JSON without a wallet, or sign &amp; broadcast live on Ergo Testnet with <strong>Nautilus</strong> (Mainnet is hard-blocked).
+    </p>
+
+    <div class="grid2">
+      <div>
+        <label>Ergo Testnet Explorer or Local Node API URL</label>
+        <input id="tnApiUrl" value="https://api-testnet.ergoplatform.com" />
+        <div class="row">
+          <button class="btn" onclick="refreshTestnet()">Refresh Testnet Height &amp; Watch Boxes</button>
+          <button class="btn ok" onclick="connectNautilusWallet()">Connect Nautilus (Testnet Only)</button>
+        </div>
+        <div class="box" id="walletStatusBox" style="margin-top:12px;">
+          Wallet: <b>Not connected</b> (Offline JSON Export &amp; Live Box Watcher work without a wallet! Need tERG? Use the Ergo Testnet faucet with Nautilus switched to Testnet.)
+        </div>
+      </div>
+
+      <div>
+        <label>Verified Testnet P2S Contracts (Compiled on ergo-6.0.3.jar · treeVersion=3)</label>
+        <div class="box" id="p2sSummaryBox"></div>
+      </div>
+    </div>
+
+    <h3>Build &amp; Sign Real EIP-12 Contract Lock Transaction (Ergo Testnet)</h3>
+    <div class="grid3">
+      <div>
+        <label>Contract to Fund on Testnet</label>
+        <select id="tnContract" onchange="toggleContractFields()">
+          <option value="daily">DailyLimitVault (284 B · Hot Cap + Cold Override)</option>
+          <option value="social">SocialRecoveryWallet (444 B · 2-of-3 Guardians + Veto)</option>
+        </select>
+      </div>
+      <div>
+        <label>Lock Amount (Testnet tERG, min 0.01)</label>
+        <input id="tnAmountErg" type="number" value="0.1" min="0.01" step="0.05" />
+      </div>
+      <div>
+        <label>Owner / Hot Key (Testnet P2PK 3W… or 66-hex PubKey)</label>
+        <input id="tnOwnerKey" value="0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798" />
+      </div>
+    </div>
+
+    <div id="dailyFields" class="grid3">
+      <div>
+        <label>Cold Master Key (P2PK 3W… or 66-hex PubKey)</label>
+        <input id="tnColdKey" value="02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5" />
+      </div>
+      <div>
+        <label>Daily Hot Spending Cap (tERG)</label>
+        <input id="tnDailyCapErg" type="number" value="0.05" min="0.001" step="0.01" />
+      </div>
+      <div>
+        <label>Rolling Window (Blocks · 720 ≈ 24h)</label>
+        <input id="tnWindowBlks" type="number" value="720" min="1" />
+      </div>
+    </div>
+
+    <div id="socialFields" class="grid3" style="display:none;">
+      <div>
+        <label>Guardian 1 (P2PK 3W… or 66-hex PubKey)</label>
+        <input id="tnG1" value="02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5" />
+      </div>
+      <div>
+        <label>Guardian 2 (P2PK 3W… or 66-hex PubKey)</label>
+        <input id="tnG2" value="02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9" />
+      </div>
+      <div>
+        <label>Guardian 3 (P2PK 3W… or 66-hex PubKey) + Delay Blocks</label>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;">
+          <input id="tnG3" value="02e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13" />
+          <input id="tnDelayBlks" type="number" value="2160" min="1" title="Timelock delay blocks (2160 ≈ 3 days)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn" onclick="buildLiveTx(false)">Build EIP-12 Lock Transaction JSON</button>
+      <button class="btn ok" onclick="buildLiveTx(true)">Sign &amp; Broadcast on Testnet via Nautilus</button>
+      <button class="btn sec" onclick="copyBuiltJson()">Copy EIP-12 JSON</button>
+      <button class="btn sec" onclick="downloadBuiltJson()">Download .json</button>
+    </div>
+    <div class="console" id="tnConsole"></div>
+  </section>
+
+  <!-- INTERACTIVE PROTOCOL SIMULATORS -->
   <div class="grid2">
     <section class="panel">
-      <h2>1. Seedless 2-of-3 Social Recovery Wallet (100 ERG)</h2>
-      <p class="desc">Guardians can initiate a 3-day (`2,160`-block) key rotation—but can NEVER drain funds directly. Test rogue theft, 1-block Owner Veto, or 0-sig recovery finalization!</p>
+      <h2>1. Interactive Simulator: 2-of-3 Social Recovery Wallet (100 ERG)</h2>
+      <p class="desc">Guardians can initiate a 3-day (<code>2,160</code>-block) key rotation—but can NEVER drain funds directly. Test rogue theft, 1-block Owner Veto, or 0-sig recovery finalization!</p>
       <div class="box" id="wBox"></div>
       <div class="row">
         <button class="btn" onclick="initRec()">2-of-3 Guardians: Start 3-Day Recovery</button>
@@ -83,7 +179,7 @@
     </section>
 
     <section class="panel">
-      <h2>2. Daily-Limited Hot / AI-Agent Vault (5 ERG / 24h)</h2>
+      <h2>2. Interactive Simulator: Daily-Limited Hot / AI-Agent Vault</h2>
       <p class="desc">Treasury holds <b>100 ERG</b>. Hot phone / AI-agent key is strictly capped to <b>5 ERG per 720 blocks (~24h)</b>. Try spending, hacking over-limit, advancing 24h, or sweeping with Cold Master Key!</p>
       <div class="box" id="dBox"></div>
       <label>Hot Spend Amount (ERG)</label>
@@ -100,10 +196,196 @@
 </main>
 
 <footer>
-  Open-Source Reference Lab · <a href="https://github.com/a-shannon/ergo-social-recovery">github.com/a-shannon/ergo-social-recovery</a> · <a href="https://a-shannon.github.io/">All Ergo Sigma v6 Labs</a> · MIT License
+  Open-Source Reference Lab · <a href="https://github.com/a-shannon/ergo-social-recovery">github.com/a-shannon/ergo-social-recovery</a> · <a href="https://a-shannon.github.io/">All Ergo Sigma v6 Labs</a> · MIT License · Testnet deployment tooling (not externally audited for mainnet custody).
 </footer>
 
+<script src="./ergo-testnet-kit.js"></script>
 <script>
+// Exact ergo-6.0.3.jar verified Sigma v6 (treeVersion = 3) ErgoTree bytes:
+const CONTRACTS = {
+  social: {
+    name: "SocialRecoveryWallet (444 B)",
+    treeHex: "1bb903180404040804020506040006010004040402050005040502050004000502010001000506050204060400058092f401050005000100d80ad601e4c6a70513d602e4c6a70711d603eded92b17201730093b17202730192b1a57302d604e5e300057303d605e4c6a70407d606b27202730400d6079fdb6a01dd7305d608b27202730600d609b27202730700d60ae4c6a70607eb02eb02ea02d1ed7203ec93720473089372047309cd72059595eded7203937204730a937206730bd802d60bb2a5730c00d60ce5c6720b06077207ededededededed93c2720bc2a792c1720bc1a793db6308720bdb6308a793e5c6720b04077207720593e5c6720b0513830007720194720c720794720c720593e5c6720b0711830005830405730d720972089a7ea3057208730e987d720904ad7201d9010b07cd720bd1730fd195edededed720393720473109372067311927ea305b2720273120094720a7207d801d60bb2a5731300edededededed93c2720bc2a792c1720b99c1a7731493db6308720bdb6308a793e5c6720b04077207720a93e5c6720b0513830007720193e5c6720b06077207720a93e5c6720b071183000583040573157209720873167317"
+  },
+  daily: {
+    name: "DailyLimitVault (284 B)",
+    treeHex: "1b99020d040a040205000404040204000408050004000406050001000502d809d601e4c6a70611d602ed93b17201730092b1a57301d603e5e300057302d604b27201730300d605b27201730400d606b27201730500d607b27201730600d608e4c6a70407d609e4c6a70507eb02ea02d195ed72029372037307d806d60ab2a5730800d60bc1720ad60c99c1a7720bd60d7ea305d60e92720d9a72047205d60f95720e720c9ab27201730900720cededededededed91720c730a90720f720693c2720ac2a792720b720793db6308720adb6308a793e5c6720a0407db6a01dd720893e5c6720a0507db6a01dd720993e5c6720a06118300058305057206720595720e720d7204720f7207730bcd7208ea02d1ed7202937203730ccd7209"
+  }
+};
+
+const KIT = window.ErgoTestnetKit;
+const P2S_SOCIAL = KIT.encodeP2S(CONTRACTS.social.treeHex, "testnet");
+const P2S_DAILY  = KIT.encodeP2S(CONTRACTS.daily.treeHex, "testnet");
+let liveHeight = 666000;
+let walletCtx = null;
+let lastBuiltJson = "";
+
+function tnLog(msg, cls = "infot") {
+  const el = document.getElementById("tnConsole");
+  const d = document.createElement("div");
+  d.className = cls;
+  d.textContent = msg;
+  el.prepend(d);
+}
+
+function renderP2SSummary(dailyCount = "?", socialCount = "?") {
+  const exp = KIT.TESTNET_EXPLORER_WEB;
+  document.getElementById("p2sSummaryBox").innerHTML =
+    `<b>DailyLimitVault (284 B)</b> · Live Testnet boxes: <b>${dailyCount}</b> · ` +
+    `<a href="${exp}/addresses/${P2S_DAILY}" target="_blank" rel="noopener">Explorer ↗</a><br>` +
+    `<span style="color:#94a3b8">${P2S_DAILY.slice(0, 46)}…${P2S_DAILY.slice(-14)}</span><br><br>` +
+    `<b>SocialRecoveryWallet (444 B)</b> · Live Testnet boxes: <b>${socialCount}</b> · ` +
+    `<a href="${exp}/addresses/${P2S_SOCIAL}" target="_blank" rel="noopener">Explorer ↗</a><br>` +
+    `<span style="color:#94a3b8">${P2S_SOCIAL.slice(0, 46)}…${P2S_SOCIAL.slice(-14)}</span>`;
+}
+
+function resolvePubKeyHex(input, label) {
+  const s = String(input || "").trim();
+  if (/^(0x)?[0-9a-fA-F]{66}$/.test(s)) return s.replace(/^0x/i, "").toLowerCase();
+  const dec = KIT.decodeAddress(s);
+  if (!dec.pubKeyHex) throw new Error(`${label} must be a 33-byte compressed secp256k1 pubkey hex or a P2PK Ergo address (got ${dec.type}).`);
+  return dec.pubKeyHex;
+}
+
+function toggleContractFields() {
+  const kind = document.getElementById("tnContract").value;
+  document.getElementById("dailyFields").style.display = kind === "daily" ? "grid" : "none";
+  document.getElementById("socialFields").style.display = kind === "social" ? "grid" : "none";
+}
+
+async function refreshTestnet() {
+  const apiBase = document.getElementById("tnApiUrl").value.trim() || KIT.DEFAULT_TESTNET_API;
+  try {
+    const st = await KIT.fetchNetworkState(apiBase);
+    liveHeight = st.height;
+    document.getElementById("liveHeightMetric").textContent = `#${st.height.toLocaleString()}`;
+    document.getElementById("liveSourceMetric").textContent = `${st.source} · blockVer ${st.blockVersion || "v6"}`;
+    const [dBoxes, sBoxes] = await Promise.all([
+      KIT.fetchUnspentBoxes(P2S_DAILY, apiBase, 10),
+      KIT.fetchUnspentBoxes(P2S_SOCIAL, apiBase, 10)
+    ]);
+    renderP2SSummary(dBoxes.total, sBoxes.total);
+    tnLog(`[Testnet Live ✔] Height #${st.height.toLocaleString()} (${st.apiBase}) · DailyLimitVault boxes=${dBoxes.total} · SocialRecoveryWallet boxes=${sBoxes.total}`, "okt");
+    for (const b of dBoxes.items.slice(0, 3)) {
+      tnLog(`  [DailyLimitVault Box] ${b.boxId.slice(0, 16)}… · ${(Number(b.value)/1e9).toFixed(4)} tERG · created @ #${b.creationHeight}`, "infot");
+    }
+    for (const b of sBoxes.items.slice(0, 3)) {
+      tnLog(`  [SocialRecovery Box]  ${b.boxId.slice(0, 16)}… · ${(Number(b.value)/1e9).toFixed(4)} tERG · created @ #${b.creationHeight}`, "infot");
+    }
+  } catch (e) {
+    document.getElementById("liveHeightMetric").textContent = "Offline";
+    tnLog(`[Testnet Fetch Error] ${e.message}`, "badt");
+  }
+}
+
+async function connectNautilusWallet() {
+  try {
+    walletCtx = await KIT.connectNautilus({ requireTestnet: true });
+    liveHeight = walletCtx.height || liveHeight;
+    document.getElementById("tnOwnerKey").value = walletCtx.pubKeyHex;
+    document.getElementById("tnColdKey").value = walletCtx.pubKeyHex;
+    document.getElementById("walletStatusBox").innerHTML =
+      `<span class="okt"><b>✔ Nautilus Connected (Ergo Testnet)</b></span> · Balance: <b>${(Number(walletCtx.balanceNano)/1e9).toFixed(4)} tERG</b> · UTXOs: <b>${walletCtx.utxos.length}</b><br>` +
+      `Address: <code>${walletCtx.changeAddress}</code><br>PubKey (33B): <code>${walletCtx.pubKeyHex}</code>`;
+    tnLog(`[Nautilus Testnet ✔] Connected ${walletCtx.changeAddress.slice(0, 14)}… · ${(Number(walletCtx.balanceNano)/1e9).toFixed(4)} tERG · Owner/Hot & Cold keys auto-populated!`, "okt");
+  } catch (e) {
+    tnLog(`[Nautilus] ${e.message}`, "badt");
+  }
+}
+
+async function buildLiveTx(submitViaNautilus) {
+  try {
+    const kind = document.getElementById("tnContract").value;
+    const lockNano = BigInt(Math.round(Number(document.getElementById("tnAmountErg").value || 0.1) * 1e9));
+    const ownerPk = resolvePubKeyHex(document.getElementById("tnOwnerKey").value, "Owner/Hot Key");
+    let contractHex, registers, summary;
+
+    if (kind === "daily") {
+      const coldPk = resolvePubKeyHex(document.getElementById("tnColdKey").value, "Cold Master Key");
+      const capNano = BigInt(Math.round(Number(document.getElementById("tnDailyCapErg").value || 0.05) * 1e9));
+      const winBlks = BigInt(parseInt(document.getElementById("tnWindowBlks").value, 10) || 720);
+      contractHex = CONTRACTS.daily.treeHex;
+      registers = {
+        R4: KIT.Sigma.encodeGroupElement(ownerPk),
+        R5: KIT.Sigma.encodeGroupElement(coldPk),
+        R6: KIT.Sigma.encodeLongArray([capNano, winBlks, BigInt(liveHeight), 0n, 1000000n])
+      };
+      summary = `DailyLimitVault (${(Number(lockNano)/1e9).toFixed(3)} tERG, cap ${(Number(capNano)/1e9).toFixed(3)} tERG / ${winBlks} blks)`;
+    } else {
+      const g1 = resolvePubKeyHex(document.getElementById("tnG1").value, "Guardian 1");
+      const g2 = resolvePubKeyHex(document.getElementById("tnG2").value, "Guardian 2");
+      const g3 = resolvePubKeyHex(document.getElementById("tnG3").value, "Guardian 3");
+      const delayBlks = BigInt(parseInt(document.getElementById("tnDelayBlks").value, 10) || 2160);
+      contractHex = CONTRACTS.social.treeHex;
+      registers = {
+        R4: KIT.Sigma.encodeGroupElement(ownerPk),
+        R5: KIT.Sigma.encodeGroupElementArray([g1, g2, g3]),
+        R6: KIT.Sigma.encodeGroupElement(ownerPk),
+        R7: KIT.Sigma.encodeLongArray([0n, 2n, delayBlks, 0n])
+      };
+      summary = `SocialRecoveryWallet (${(Number(lockNano)/1e9).toFixed(3)} tERG, 2-of-3 guardians, ${delayBlks}-blk veto timelock)`;
+    }
+
+    let unsignedTx;
+    if (walletCtx) {
+      unsignedTx = KIT.buildEip12LockTx({
+        utxos: walletCtx.utxos,
+        changeAddress: walletCtx.changeAddress,
+        contractErgoTreeHex: contractHex,
+        lockNanoErg: lockNano,
+        registers,
+        creationHeight: liveHeight
+      });
+    } else {
+      if (submitViaNautilus) throw new Error("Connect Nautilus (Testnet) first before signing & broadcasting.");
+      unsignedTx = {
+        note: "Offline EIP-12 Output Preview (connect Nautilus Testnet to auto-select real UTXOs & change)",
+        network: "ergo-testnet",
+        contractP2S: KIT.encodeP2S(contractHex, "testnet"),
+        inputs: [],
+        dataInputs: [],
+        outputs: [
+          {
+            value: lockNano.toString(),
+            ergoTree: contractHex,
+            assets: [],
+            additionalRegisters: registers,
+            creationHeight: liveHeight
+          }
+        ]
+      };
+    }
+
+    lastBuiltJson = JSON.stringify(unsignedTx, null, 2);
+    tnLog(`[EIP-12 Built ✔] ${summary}\n${lastBuiltJson}`, "okt");
+
+    if (submitViaNautilus) {
+      tnLog(`[Nautilus] Requesting signature for ${summary}…`, "warnt");
+      const res = await KIT.signAndSubmitNautilus(unsignedTx);
+      tnLog(`[BROADCAST SUCCESS ✔] Testnet TxId: ${res.txId}\n  Explorer: ${res.explorerUrl}`, "okt");
+      setTimeout(refreshTestnet, 3500);
+    }
+  } catch (e) {
+    tnLog(`[Build / Sign Error] ${e.message}`, "badt");
+  }
+}
+
+function copyBuiltJson() {
+  if (!lastBuiltJson) { tnLog("[Info] Build an EIP-12 transaction first.", "warnt"); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(lastBuiltJson);
+  tnLog("[Copied ✔] EIP-12 JSON copied to clipboard.", "okt");
+}
+
+function downloadBuiltJson() {
+  if (!lastBuiltJson) { tnLog("[Info] Build an EIP-12 transaction first.", "warnt"); return; }
+  const blob = new Blob([lastBuiltJson], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ergo-testnet-${document.getElementById("tnContract").value}-lock.json`;
+  a.click();
+}
+
+// --- EXISTING INTERACTIVE SIMULATORS ---
 let owner = 'OriginalOwnerKey', proposed = 'OriginalOwnerKey', wPhase = 0;
 function log(id, m, c='infot') { const d=document.createElement('div'); d.className=c; d.textContent=m; document.getElementById(id).prepend(d); }
 function renderW() {
@@ -162,8 +444,11 @@ function coldSweep() {
   renderD();
 }
 function resetD() { dBal=100.0; dSpent=0.0; dDay=1; document.getElementById('dLog').innerHTML=''; renderD(); }
+
+renderP2SSummary();
 renderW();
 renderD();
+refreshTestnet();
 </script>
 </body>
 </html>

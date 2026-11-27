@@ -32,7 +32,8 @@ object SocialRecoveryApp {
       "DailyLimitVault"      -> SocialRecoveryContracts.compileV6(SocialRecoveryContracts.DailyLimitVaultScript)
     )
     specs.foreach { case (name, (tree, bytes)) =>
-      println(f"  [$name%-22s] ErgoTree = ${bytes.length}%4d B | Mainnet P2S: ${SocialRecoveryContracts.p2sAddress(tree, mainnet = true).take(28)}...")
+      println(f"  [$name%-22s] ErgoTree = ${bytes.length}%4d B | Testnet P2S: ${SocialRecoveryContracts.p2sAddress(tree, mainnet = false)}")
+      println(s"    ErgoTreeHex: ${Base16.encode(bytes)}")
     }
   }
 

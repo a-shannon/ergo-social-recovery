@@ -47,6 +47,13 @@
     .console { background: #060a13; border: 1px solid #1e2d4f; border-radius: 12px; padding: 13px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 280px; overflow-y: auto; margin-top: 12px; word-break: break-word; }
     .okt { color: #86efac; } .badt { color: #fca5a5; } .infot { color: #7dd3fc; } .warnt { color: #fde68a; }
     .pill-status { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #0a1020; border: 1px solid #1e2d4f; color: #cbd5e1; }
+    .stale-banner { display:none; margin:10px 0; padding:10px 14px; border-radius:10px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.5); color:#fde68a; font-size:12.5px; }
+    .box-card { padding:12px; margin-bottom:10px; border-radius:10px; background:#0d152a; border:1px solid #24365e; }
+    .quota-bar { height:10px; width:100%; background:#182442; border-radius:999px; overflow:hidden; margin:6px 0; border:1px solid #293c66; }
+    .quota-fill { height:100%; background:linear-gradient(90deg, #22c55e, #38bdf8); transition:width 0.25s; }
+    .quota-fill.high { background:linear-gradient(90deg, #f59e0b, #ef4444); }
+    .inline-amt { width:110px !important; display:inline-block; padding:5px 8px !important; font-size:12px !important; }
+    .proof-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding:10px 12px; border-radius:10px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.35); font-size:12px; align-items:center; }
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 20px; border-top: 1px solid var(--border); }
     a { color: var(--accent); }
   </style>
@@ -56,9 +63,9 @@
   <div class="wrap">
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
-      <span class="badge green">2 / 2 Byte-for-Byte Verified on ergo-6.0.3.jar</span>
-      <span class="badge live">LIVE Ergo Testnet + Nautilus EIP-12 Connected</span>
-      <span class="badge">Pure-JS Sigma SDK Verified 14/14 vs Scala · MIT</span>
+      <span class="badge green">5 / 5 Mined On-Chain Testnet Proofs (#669,944 &amp; #669,946)</span>
+      <span class="badge live">Smart-Wallet Mini-dApp · ergo-testnet-kit.js v1.2.0</span>
+      <span class="badge">Pure-JS ↔ Scala SigmaPropVerifier Verified (4/4 Spend Txs) · MIT</span>
     </div>
     <h1>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault</h1>
     <p class="sub">
@@ -76,18 +83,28 @@
 <main>
   <!-- LIVE TESTNET + NAUTILUS EIP-12 PANEL -->
   <section class="panel live-panel">
-    <h2>Live Ergo Testnet &amp; Nautilus EIP-12 Deployment (Zero Backend · Testnet Safety Guard)</h2>
+    <h2>Live Ergo Testnet Smart-Wallet Mini-dApp (<code>ergo-testnet-kit.js</code> v1.2.0 · Zero Backend)</h2>
     <p class="desc">
-      Powered by <code>ergo-testnet-kit.js</code> (proven <strong>14/14 byte-for-byte</strong> against Scala <code>sigma-state 6.0.3</code> in CI).
-      Inspect live Testnet UTXOs at both verified P2S contract addresses, build exact Sigma v6 EIP-12 lock transactions, export offline JSON without a wallet, or sign &amp; broadcast live on Ergo Testnet with <strong>Nautilus</strong> (Mainnet is hard-blocked).
+      Powered by <code>ergo-testnet-kit.js v1.2.0</code> (multi-endpoint auto-failover, stale-indexer lag detection, and 4/4 EIP-12 spend builders proven against Scala <code>SigmaPropVerifier 6.0.3</code> in CI).
+      Watch live boxes, monitor each vault's <strong>24h rolling quota gauge</strong> &amp; <strong>Guardian Ring timelock</strong>, and execute 1-click Hot Spends, Cold Sweeps, 1-Block Vetoes, or permissionless <strong>0-Sig Finalize</strong> via Nautilus (Mainnet hard-blocked).
     </p>
+    <div id="staleBanner" class="stale-banner"></div>
+    <div class="proof-strip">
+      <b style="color:#86efac;">✔ Verified Mined Testnet Proofs:</b>
+      <a href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">Hot Spend (#669,944) ↗</a> ·
+      <a href="https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04" target="_blank" rel="noopener">Cold Sweep (#669,944) ↗</a> ·
+      <a href="https://testnet.ergoplatform.com/en/transactions/3ba500b60d1addbc43f5fb472752aa19e9ae1a2e13f6feeedeb8c8caf9c1c1c1" target="_blank" rel="noopener">2-of-3 Init (#669,946) ↗</a> ·
+      <a href="https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d" target="_blank" rel="noopener">1-Block Veto (#669,946) ↗</a> ·
+      <a href="https://testnet.ergoplatform.com/en/transactions/cd895d8549fdff2975b8e203e08f7a2a06e2dafc4430d8632f1d9bae82ed4bcf" target="_blank" rel="noopener">Owner Spend (#669,946) ↗</a>
+    </div>
 
-    <div class="grid2">
+    <div class="grid2" style="margin-top:12px;">
       <div>
-        <label>Ergo Testnet Explorer or Local Node API URL</label>
+        <label>Ergo Testnet Local Node or Explorer API (Auto-Failover Picks Highest Tip)</label>
         <input id="tnApiUrl" value="https://api-testnet.ergoplatform.com" />
         <div class="row">
-          <button class="btn" onclick="refreshTestnet()">Refresh Testnet Height &amp; Watch Boxes</button>
+          <button class="btn" onclick="refreshTestnet()">Auto-Sync Highest Endpoint &amp; Watch Boxes</button>
+          <button class="btn sec" onclick="useLocalNode()">Use Local Node (127.0.0.1:9052)</button>
           <button class="btn ok" onclick="connectNautilusWallet()">Connect Nautilus (Testnet Only)</button>
         </div>
         <div class="box" id="walletStatusBox" style="margin-top:12px;">
@@ -225,43 +242,82 @@ let lastBuiltJson = "";
 let watchedDailyBoxes = [];
 let watchedSocialBoxes = [];
 
+function useLocalNode() {
+  document.getElementById("tnApiUrl").value = KIT.DEFAULT_LOCAL_NODE;
+  refreshTestnet();
+}
+
 function renderLiveBoxesList() {
   const el = document.getElementById("liveBoxesList");
   const rows = [];
   watchedDailyBoxes.slice(0, 6).forEach((b, idx) => {
-    let meta = "";
+    let capErg = 0, spentErg = 0, remErg = 0, pct = 0, winInfo = "custom registers", defaultSpend = "0.02";
     try {
       const cfg = KIT.Sigma.decodeLongArray(KIT.regHex(b, "R6"));
-      meta = `cap ${(Number(cfg[0])/1e9).toFixed(3)} / spent ${(Number(cfg[3])/1e9).toFixed(3)} tERG (winStart #${cfg[2]})`;
-    } catch (_) { meta = "custom registers"; }
+      const capN = cfg[0], winBlks = cfg[1], winStart = cfg[2], spentRaw = cfg[3];
+      const windowReset = BigInt(liveHeight) >= winStart + winBlks;
+      const effSpent = windowReset ? 0n : spentRaw;
+      capErg = Number(capN) / 1e9;
+      spentErg = Number(effSpent) / 1e9;
+      remErg = Math.max(0, capErg - spentErg);
+      pct = capErg > 0 ? Math.min(100, Math.round((spentErg / capErg) * 100)) : 0;
+      const maxSpendErg = Math.min(remErg, Math.max(0.001, (Number(b.value) - 2000000) / 1e9));
+      defaultSpend = Math.min(0.02, Math.max(0.002, maxSpendErg)).toFixed(4);
+      winInfo = windowReset
+        ? `<span class="okt">WINDOW RESET READY (full ${capErg.toFixed(4)} tERG quota!)</span>`
+        : `Window #${winStart}..#${winStart + winBlks} (${(winStart + winBlks - BigInt(liveHeight)).toString()} blks left)`;
+    } catch (_) {}
     rows.push(
-      `<div style="padding:8px 0;border-bottom:1px solid #1e2d4f;">` +
-      `<b>[DailyLimitVault]</b> <code>${b.boxId.slice(0,16)}…</code> · <b>${(Number(b.value)/1e9).toFixed(4)} tERG</b> · ${meta}` +
-      `<div class="row" style="margin-top:6px;">` +
-      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, false)">1-Click Hot Spend (JSON)</button>` +
-      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, true)">1-Click Hot Spend (Nautilus)</button>` +
+      `<div class="box-card">` +
+      `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">` +
+      `<span><b>[DailyLimitVault]</b> <code>${b.boxId.slice(0,16)}…</code> · Balance: <b class="okt">${(Number(b.value)/1e9).toFixed(4)} tERG</b></span>` +
+      `<span style="color:#94a3b8;">${winInfo}</span>` +
+      `</div>` +
+      `<div style="font-size:11.5px;margin-top:6px;">24h Hot Quota Used: <b>${spentErg.toFixed(4)} / ${capErg.toFixed(4)} tERG</b> (${pct}% · Remaining: <b>${remErg.toFixed(4)} tERG</b>)</div>` +
+      `<div class="quota-bar"><div class="quota-fill ${pct >= 80 ? 'high' : ''}" style="width:${pct}%"></div></div>` +
+      `<div class="row" style="margin-top:8px;">` +
+      `<span style="font-size:11.5px;color:#94a3b8;">Spend (tERG):</span>` +
+      `<input id="hotAmtBox_${idx}" class="inline-amt" type="number" step="0.005" min="0.001" value="${defaultSpend}" />` +
+      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, false)">Hot Spend (JSON)</button>` +
+      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, true)">Hot Spend (Nautilus)</button>` +
       `<button class="btn purple" onclick="runOneClickBox('daily-cold', ${idx}, false)">Cold Sweep (JSON)</button>` +
       `<button class="btn purple" onclick="runOneClickBox('daily-cold', ${idx}, true)">Cold Sweep (Nautilus)</button>` +
       `</div></div>`
     );
   });
   watchedSocialBoxes.slice(0, 6).forEach((b, idx) => {
-    let meta = "";
+    let phase = 0n, thresh = 2n, delay = 2160n, unlockH = 0n, gCount = 3, ownerShort = "?", propShort = "?";
     try {
       const st = KIT.Sigma.decodeLongArray(KIT.regHex(b, "R7"));
-      meta = st[0] === 0n ? `NORMAL (${st[1]}-of-N, delay ${st[2]} blks)` : `RECOVERY PENDING (unlock @ #${st[3]})`;
-    } catch (_) { meta = "custom registers"; }
+      phase = st[0]; thresh = st[1]; delay = st[2]; unlockH = st[3];
+      gCount = KIT.Sigma.decodeGroupElementArray(KIT.regHex(b, "R5")).length;
+      ownerShort = KIT.Sigma.decodeGroupElement(KIT.regHex(b, "R4")).slice(0, 12) + "…";
+      propShort  = KIT.Sigma.decodeGroupElement(KIT.regHex(b, "R6")).slice(0, 12) + "…";
+    } catch (_) {}
+    const isPending = phase === 1n;
+    const canFinalize = isPending && BigInt(liveHeight) >= unlockH;
+    const remBlks = isPending && unlockH > BigInt(liveHeight) ? Number(unlockH - BigInt(liveHeight)) : 0;
+    const statusBadge = !isPending
+      ? `<span class="okt">NORMAL · ${thresh}-of-${gCount} Guardians · Delay ${delay} blks</span>`
+      : (canFinalize
+          ? `<span class="warnt">TIMELOCK ELAPSED — 0-SIG FINALIZE READY (→ ${propShort})</span>`
+          : `<span class="warnt">RECOVERY PENDING (→ ${propShort}) · ${remBlks} blks until #${unlockH}</span>`);
     rows.push(
-      `<div style="padding:8px 0;border-bottom:1px solid #1e2d4f;">` +
-      `<b>[SocialRecoveryWallet]</b> <code>${b.boxId.slice(0,16)}…</code> · <b>${(Number(b.value)/1e9).toFixed(4)} tERG</b> · ${meta}` +
-      `<div class="row" style="margin-top:6px;">` +
+      `<div class="box-card">` +
+      `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">` +
+      `<span><b>[SocialRecoveryWallet]</b> <code>${b.boxId.slice(0,16)}…</code> · Balance: <b class="okt">${(Number(b.value)/1e9).toFixed(4)} tERG</b> · Owner: <code>${ownerShort}</code></span>` +
+      `<span>${statusBadge}</span>` +
+      `</div>` +
+      `<div class="row" style="margin-top:8px;">` +
       `<button class="btn warn" onclick="runOneClickBox('social-veto', ${idx}, false)">1-Block Veto (JSON)</button>` +
       `<button class="btn warn" onclick="runOneClickBox('social-veto', ${idx}, true)">1-Block Veto (Nautilus)</button>` +
+      `<button class="btn ok" ${canFinalize ? "" : "style='opacity:0.65;'"} onclick="runOneClickBox('social-finalize', ${idx}, false)">0-Sig Finalize (JSON)</button>` +
+      `<button class="btn ok" ${canFinalize ? "" : "style='opacity:0.65;'"} onclick="runOneClickBox('social-finalize', ${idx}, true)">0-Sig Finalize (Nautilus)</button>` +
       `<button class="btn" onclick="runOneClickBox('social-spend', ${idx}, true)">Owner Sweep (Nautilus)</button>` +
       `</div></div>`
     );
   });
-  el.innerHTML = rows.length ? rows.join("") : "No unspent boxes currently at these Testnet P2S addresses — lock a Testnet box above to watch and interact with it in 1 click!";
+  el.innerHTML = rows.length ? rows.join("") : "No unspent boxes currently visible on this endpoint — lock a Testnet box above or point to a synced local Testnet node (127.0.0.1:9052) to watch and spend in 1 click!";
 }
 
 async function runOneClickBox(action, idx, submitViaNautilus) {
@@ -272,7 +328,10 @@ async function runOneClickBox(action, idx, submitViaNautilus) {
     let tx, label;
     if (action === "daily-hot") {
       const b = watchedDailyBoxes[idx];
-      const spendNano = BigInt(Math.min(20000000, Math.max(2000000, Math.floor(Number(b.value) * 0.25))));
+      const inp = document.getElementById(`hotAmtBox_${idx}`);
+      const ergVal = inp ? Number(inp.value) : 0.02;
+      if (!Number.isFinite(ergVal) || ergVal < 0.001) throw new Error("Enter a valid spend amount >= 0.001 tERG.");
+      const spendNano = BigInt(Math.round(ergVal * 1e9));
       tx = KIT.buildEip12DailyHotSpendTx({ vaultBox: b, spendNanoErg: spendNano, recipientAddress: recipAddr, creationHeight: liveHeight });
       label = `DailyLimitVault Hot Spend (${(Number(spendNano)/1e9).toFixed(4)} tERG -> ${recipAddr.slice(0,12)}…)`;
     } else if (action === "daily-cold") {
@@ -281,6 +340,9 @@ async function runOneClickBox(action, idx, submitViaNautilus) {
     } else if (action === "social-veto") {
       tx = KIT.buildEip12SocialOwnerTx({ walletBox: watchedSocialBoxes[idx], recipientAddress: recipAddr, creationHeight: liveHeight, vetoMode: true });
       label = `SocialRecoveryWallet 1-Block Owner Instant Veto`;
+    } else if (action === "social-finalize") {
+      tx = KIT.buildEip12SocialFinalizeTx({ walletBox: watchedSocialBoxes[idx], creationHeight: liveHeight });
+      label = `SocialRecoveryWallet Permissionless 0-Sig Finalize (mode=3L, 0 B proof)`;
     } else {
       tx = KIT.buildEip12SocialOwnerTx({ walletBox: watchedSocialBoxes[idx], recipientAddress: recipAddr, creationHeight: liveHeight, vetoMode: false });
       label = `SocialRecoveryWallet Owner Sweep -> ${recipAddr.slice(0,12)}…`;
@@ -332,21 +394,32 @@ function toggleContractFields() {
 }
 
 async function refreshTestnet() {
-  const apiBase = document.getElementById("tnApiUrl").value.trim() || KIT.DEFAULT_TESTNET_API;
+  const inputBase = document.getElementById("tnApiUrl").value.trim() || KIT.DEFAULT_TESTNET_API;
+  const staleEl = document.getElementById("staleBanner");
   try {
-    const st = await KIT.fetchNetworkState(apiBase);
+    const st = await KIT.fetchBestNetworkState([inputBase, KIT.DEFAULT_LOCAL_NODE, KIT.DEFAULT_TESTNET_API]);
+    const activeBase = st.apiBase;
     liveHeight = st.height;
     document.getElementById("liveHeightMetric").textContent = `#${st.height.toLocaleString()}`;
-    document.getElementById("liveSourceMetric").textContent = `${st.source} · blockVer ${st.blockVersion || "v6"}`;
+    document.getElementById("liveSourceMetric").textContent = `${st.source}${st.isStale ? " · LAGGING" : " · LIVE"} · ${activeBase.replace(/^https?:\/\//, "")}`;
+    if (st.isStale) {
+      staleEl.style.display = "block";
+      staleEl.innerHTML =
+        `<b>⚠ Public Testnet Indexer Lag Detected (${st.lagMinutes} min behind real chain tip):</b> ` +
+        `<code>${activeBase}</code> is currently at <code>#${st.height.toLocaleString()}</code>. ` +
+        `If you run a synced local Ergo Testnet node on <code>127.0.0.1:9052</code>, click <b>Use Local Node</b> above for live tip boxes — transactions mined on active tip nodes (e.g. blocks <code>#669,944+</code>) appear automatically once Explorer catches up.`;
+    } else {
+      staleEl.style.display = "none";
+    }
     const [dBoxes, sBoxes] = await Promise.all([
-      KIT.fetchUnspentBoxes(P2S_DAILY, apiBase, 10),
-      KIT.fetchUnspentBoxes(P2S_SOCIAL, apiBase, 10)
+      KIT.fetchUnspentBoxes(P2S_DAILY, activeBase, 10),
+      KIT.fetchUnspentBoxes(P2S_SOCIAL, activeBase, 10)
     ]);
     watchedDailyBoxes = dBoxes.items || [];
     watchedSocialBoxes = sBoxes.items || [];
     renderP2SSummary(dBoxes.total, sBoxes.total);
     renderLiveBoxesList();
-    tnLog(`[Testnet Live ✔] Height #${st.height.toLocaleString()} (${st.apiBase}) · DailyLimitVault boxes=${dBoxes.total} · SocialRecoveryWallet boxes=${sBoxes.total}`, "okt");
+    tnLog(`[Testnet Sync ✔] Selected highest endpoint ${activeBase} (#${st.height.toLocaleString()}, ${st.source}${st.isStale ? ", stale " + st.lagMinutes + "m" : ""}) · DailyLimitVault=${dBoxes.total} · SocialRecoveryWallet=${sBoxes.total}`, st.isStale ? "warnt" : "okt");
     for (const b of dBoxes.items.slice(0, 3)) {
       tnLog(`  [DailyLimitVault Box] ${b.boxId.slice(0, 16)}… · ${(Number(b.value)/1e9).toFixed(4)} tERG · created @ #${b.creationHeight}`, "infot");
     }

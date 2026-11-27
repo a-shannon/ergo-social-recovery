@@ -21,7 +21,7 @@ import scala.sys.process._
 
 /**
   * End-to-End Node.js <-> Scala `sigma-state 6.0.3` Differential Parity & Spend-Tx Verification Spec
-  * for `ergo-testnet-kit.js` v1.1.0!
+  * for `ergo-testnet-kit.js` v1.2.0!
   */
 class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
 
@@ -41,8 +41,8 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
       outputsSpec: Seq[(Long, String, Map[ErgoBox.NonMandatoryRegisterId, EvaluatedValue[_ <: SType]])],
       extMap: Map[Byte, EvaluatedValue[_ <: SType]],
       height: Int,
-      signer: DLogProverInput
-  ): Long = VersionContext.withVersions(VersionContext.V6SoftForkVersion, VersionContext.V6SoftForkVersion) {
+      signers: Seq[DLogProverInput]
+  ): (Long, Int) = VersionContext.withVersions(VersionContext.V6SoftForkVersion, VersionContext.V6SoftForkVersion) {
     val ext = ContextExtension(extMap)
     val outs = outputsSpec.map { case (v, hexTree, regs) =>
       val ot = ErgoTreeSerializer.DefaultSerializer.deserializeErgoTree(Base16.decode(hexTree).get)
@@ -55,14 +55,14 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
         IndexedSeq.empty, IndexedSeq(box), tx, 0, ext,
         ValidationRules.currentSettings, 1_000_000L, 0L, VersionContext.V6SoftForkVersion
       )
-    val prover   = new SigmaPropProver(Seq(signer))
+    val prover   = new SigmaPropProver(signers)
     val verifier = new SigmaPropVerifier() { override type CTX = ErgoLikeContext }
     val pres     = prover.prove(box.ergoTree, ctxFor(utx), utx.messageToSign).get
     val pr       = ProverResult(pres.proof, ext)
     val stx      = utx.toSigned(IndexedSeq(pr))
     val (ok, cost) = verifier.verify(box.ergoTree, ctxFor(stx), pr, stx.messageToSign).get
     ok shouldBe true
-    cost
+    (cost, pres.proof.length)
   }
 
   private def decodeRegMap(raw: Map[String, String]): Map[ErgoBox.NonMandatoryRegisterId, EvaluatedValue[_ <: SType]] = {
@@ -75,7 +75,7 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
     }
   }
 
-  "ergo-testnet-kit.js v1.1.0" should
+  "ergo-testnet-kit.js v1.2.0" should
     "match official Scala sigma-state 6.0.3 ValueSerializer & ErgoAddressEncoder 100% byte-for-byte via Node.js" in {
       val kitPath = Paths.get("docs", "ergo-testnet-kit.js").toAbsolutePath
       assume(Files.exists(kitPath), s"Skipping Node.js parity test: $kitPath not present")
@@ -157,7 +157,7 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
       println(s"[TestnetKitParity] ALL ${expectedScala.size} Pure-JS Sigma & Base58Check encodings + decoders matched Scala sigma-state 6.0.3 100% BYTE-FOR-BYTE!")
     }
 
-  it should "build 1-click DailyLimitVault (Hot Spend + Cold Sweep) & SocialRecoveryWallet (1-Block Veto) EIP-12 txs verified by Scala SigmaPropVerifier 6.0.3" in {
+  it should "build 1-click DailyLimitVault (Hot Spend + Cold Sweep) & SocialRecoveryWallet (1-Block Veto + 0-Sig Finalize) EIP-12 txs verified by Scala SigmaPropVerifier 6.0.3" in {
     val kitPath = Paths.get("docs", "ergo-testnet-kit.js").toAbsolutePath
     assume(Files.exists(kitPath), s"Skipping Node.js spend verifier test: $kitPath not present")
 
@@ -175,6 +175,7 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
 
     val startH = 666500
     val spendH = 666510
+    val finH   = startH + 2160
 
     val dailyBox = new ErgoBox(
       value = 100_000_000L,
@@ -210,11 +211,13 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
          |    R4: kit.Sigma.encodeGroupElement('$hotPk'),
          |    R5: kit.Sigma.encodeGroupElementArray(['$coldPk', '$g2Pk', '$g3Pk']),
          |    R6: kit.Sigma.encodeGroupElement('$g2Pk'),
-         |    R7: kit.Sigma.encodeLongArray([1n, 2n, 2160n, ${startH + 2160}n])
+         |    R7: kit.Sigma.encodeLongArray([1n, 2n, 2160n, ${finH}n])
          |  }
          |};
          |const vetoTx = kit.buildEip12SocialOwnerTx({ walletBox: socialBox, recipientAddress: '$recipAddr', creationHeight: $spendH, vetoMode: true });
+         |const finTx  = kit.buildEip12SocialFinalizeTx({ walletBox: socialBox, creationHeight: $finH });
          |console.log(JSON.stringify({
+         |  kitVer: kit.VERSION,
          |  hotExt0: hotTx.inputs[0].extension['0'],
          |  hotOut0Val: hotTx.outputs[0].value,
          |  hotOut0R6: hotTx.outputs[0].additionalRegisters.R6,
@@ -228,13 +231,19 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
          |  vetoExt0: vetoTx.inputs[0].extension['0'],
          |  vetoOut0Val: vetoTx.outputs[0].value,
          |  vetoOut0R6: vetoTx.outputs[0].additionalRegisters.R6,
-         |  vetoOut0R7: vetoTx.outputs[0].additionalRegisters.R7
+         |  vetoOut0R7: vetoTx.outputs[0].additionalRegisters.R7,
+         |  finExt0: finTx.inputs[0].extension['0'],
+         |  finOut0Val: finTx.outputs[0].value,
+         |  finOut0R4: finTx.outputs[0].additionalRegisters.R4,
+         |  finOut0R6: finTx.outputs[0].additionalRegisters.R6,
+         |  finOut0R7: finTx.outputs[0].additionalRegisters.R7
          |}));""".stripMargin
 
     val jsOut = Seq("node", "-e", jsSpendCode, kitPath.toString).!!.trim
     def field(k: String): String = s""""$k":"([^"]+)"""".r.findFirstMatchIn(jsOut).get.group(1)
+    field("kitVer") shouldBe "1.2.0"
 
-    val cHot = verifyJsSpend(
+    val (cHot, _) = verifyJsSpend(
       box = dailyBox,
       outputsSpec = Seq(
         (field("hotOut0Val").toLong, Base16.encode(limitBytes), decodeRegMap(Map(
@@ -247,10 +256,10 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
       ),
       extMap = Map(0.toByte -> ValueSerializer.deserialize(Base16.decode(field("hotExt0")).get).asInstanceOf[EvaluatedValue[_ <: SType]]),
       height = spendH,
-      signer = hotSec
+      signers = Seq(hotSec)
     )
 
-    val cCold = verifyJsSpend(
+    val (cCold, _) = verifyJsSpend(
       box = dailyBox,
       outputsSpec = Seq(
         (field("coldOut0Val").toLong, field("coldOut0Tree"), Map.empty),
@@ -258,7 +267,7 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
       ),
       extMap = Map(0.toByte -> ValueSerializer.deserialize(Base16.decode(field("coldExt0")).get).asInstanceOf[EvaluatedValue[_ <: SType]]),
       height = spendH,
-      signer = coldSec
+      signers = Seq(coldSec)
     )
 
     val socialBox = new ErgoBox(
@@ -272,13 +281,13 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
           SGroupElement
         ),
         ErgoBox.R6 -> GroupElementConstant(g2Sec.publicImage.value),
-        ErgoBox.R7 -> LongArrayConstant(Array(1L, 2L, 2160L, (startH + 2160).toLong))
+        ErgoBox.R7 -> LongArrayConstant(Array(1L, 2L, 2160L, finH.toLong))
       ),
       transactionId = scorex.util.ModifierId @@ ("22" * 32),
       index = 0.toShort,
       creationHeight = startH
     )
-    val cVeto = verifyJsSpend(
+    val (cVeto, _) = verifyJsSpend(
       box = socialBox,
       outputsSpec = Seq(
         (field("vetoOut0Val").toLong, Base16.encode(walletBytes), decodeRegMap(Map(
@@ -291,8 +300,25 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
       ),
       extMap = Map(0.toByte -> ValueSerializer.deserialize(Base16.decode(field("vetoExt0")).get).asInstanceOf[EvaluatedValue[_ <: SType]]),
       height = spendH,
-      signer = hotSec
+      signers = Seq(hotSec)
     )
-    println(s"[TestnetKitSpendParity] ALL 3 JS-built EIP-12 P2S txs PASSED Scala SigmaPropVerifier 6.0.3! (HotSpend=$cHot, ColdSweep=$cCold, 1-BlockVeto=$cVeto)")
+
+    val (cFin, finProofLen) = verifyJsSpend(
+      box = socialBox,
+      outputsSpec = Seq(
+        (field("finOut0Val").toLong, Base16.encode(walletBytes), decodeRegMap(Map(
+          "R4" -> field("finOut0R4"),
+          "R5" -> Base16.encode(ValueSerializer.serialize(socialBox.additionalRegisters(ErgoBox.R5))),
+          "R6" -> field("finOut0R6"),
+          "R7" -> field("finOut0R7")
+        ))),
+        (field("hotOut2Val").toLong, field("hotOut2Tree"), Map.empty)
+      ),
+      extMap = Map(0.toByte -> ValueSerializer.deserialize(Base16.decode(field("finExt0")).get).asInstanceOf[EvaluatedValue[_ <: SType]]),
+      height = finH,
+      signers = Seq.empty
+    )
+    finProofLen shouldBe 0
+    println(s"[TestnetKitSpendParity] ALL 4 JS-built EIP-12 P2S txs PASSED Scala SigmaPropVerifier 6.0.3! (HotSpend=$cHot, ColdSweep=$cCold, 1-BlockVeto=$cVeto, 0-SigFinalize=$cFin [proof=${finProofLen}B])")
   }
 }

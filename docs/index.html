@@ -159,6 +159,9 @@
       <button class="btn sec" onclick="copyBuiltJson()">Copy EIP-12 JSON</button>
       <button class="btn sec" onclick="downloadBuiltJson()">Download .json</button>
     </div>
+
+    <h3>Live On-Chain Testnet Boxes — 1-Click Spend / Sweep / Veto (EIP-12 Verified vs Scala 6.0.3)</h3>
+    <div id="liveBoxesList" class="box">Click "Refresh Testnet Height &amp; Watch Boxes" above to inspect live boxes and trigger 1-click Hot Spend, Cold Master Sweep, or 1-Block Owner Veto!</div>
     <div class="console" id="tnConsole"></div>
   </section>
 
@@ -219,6 +222,81 @@ const P2S_DAILY  = KIT.encodeP2S(CONTRACTS.daily.treeHex, "testnet");
 let liveHeight = 666000;
 let walletCtx = null;
 let lastBuiltJson = "";
+let watchedDailyBoxes = [];
+let watchedSocialBoxes = [];
+
+function renderLiveBoxesList() {
+  const el = document.getElementById("liveBoxesList");
+  const rows = [];
+  watchedDailyBoxes.slice(0, 6).forEach((b, idx) => {
+    let meta = "";
+    try {
+      const cfg = KIT.Sigma.decodeLongArray(KIT.regHex(b, "R6"));
+      meta = `cap ${(Number(cfg[0])/1e9).toFixed(3)} / spent ${(Number(cfg[3])/1e9).toFixed(3)} tERG (winStart #${cfg[2]})`;
+    } catch (_) { meta = "custom registers"; }
+    rows.push(
+      `<div style="padding:8px 0;border-bottom:1px solid #1e2d4f;">` +
+      `<b>[DailyLimitVault]</b> <code>${b.boxId.slice(0,16)}…</code> · <b>${(Number(b.value)/1e9).toFixed(4)} tERG</b> · ${meta}` +
+      `<div class="row" style="margin-top:6px;">` +
+      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, false)">1-Click Hot Spend (JSON)</button>` +
+      `<button class="btn ok" onclick="runOneClickBox('daily-hot', ${idx}, true)">1-Click Hot Spend (Nautilus)</button>` +
+      `<button class="btn purple" onclick="runOneClickBox('daily-cold', ${idx}, false)">Cold Sweep (JSON)</button>` +
+      `<button class="btn purple" onclick="runOneClickBox('daily-cold', ${idx}, true)">Cold Sweep (Nautilus)</button>` +
+      `</div></div>`
+    );
+  });
+  watchedSocialBoxes.slice(0, 6).forEach((b, idx) => {
+    let meta = "";
+    try {
+      const st = KIT.Sigma.decodeLongArray(KIT.regHex(b, "R7"));
+      meta = st[0] === 0n ? `NORMAL (${st[1]}-of-N, delay ${st[2]} blks)` : `RECOVERY PENDING (unlock @ #${st[3]})`;
+    } catch (_) { meta = "custom registers"; }
+    rows.push(
+      `<div style="padding:8px 0;border-bottom:1px solid #1e2d4f;">` +
+      `<b>[SocialRecoveryWallet]</b> <code>${b.boxId.slice(0,16)}…</code> · <b>${(Number(b.value)/1e9).toFixed(4)} tERG</b> · ${meta}` +
+      `<div class="row" style="margin-top:6px;">` +
+      `<button class="btn warn" onclick="runOneClickBox('social-veto', ${idx}, false)">1-Block Veto (JSON)</button>` +
+      `<button class="btn warn" onclick="runOneClickBox('social-veto', ${idx}, true)">1-Block Veto (Nautilus)</button>` +
+      `<button class="btn" onclick="runOneClickBox('social-spend', ${idx}, true)">Owner Sweep (Nautilus)</button>` +
+      `</div></div>`
+    );
+  });
+  el.innerHTML = rows.length ? rows.join("") : "No unspent boxes currently at these Testnet P2S addresses — lock a Testnet box above to watch and interact with it in 1 click!";
+}
+
+async function runOneClickBox(action, idx, submitViaNautilus) {
+  try {
+    const recipAddr = walletCtx
+      ? walletCtx.changeAddress
+      : KIT.encodeP2PK(resolvePubKeyHex(document.getElementById("tnOwnerKey").value, "Owner/Recipient"), "testnet");
+    let tx, label;
+    if (action === "daily-hot") {
+      const b = watchedDailyBoxes[idx];
+      const spendNano = BigInt(Math.min(20000000, Math.max(2000000, Math.floor(Number(b.value) * 0.25))));
+      tx = KIT.buildEip12DailyHotSpendTx({ vaultBox: b, spendNanoErg: spendNano, recipientAddress: recipAddr, creationHeight: liveHeight });
+      label = `DailyLimitVault Hot Spend (${(Number(spendNano)/1e9).toFixed(4)} tERG -> ${recipAddr.slice(0,12)}…)`;
+    } else if (action === "daily-cold") {
+      tx = KIT.buildEip12DailyColdSweepTx({ vaultBox: watchedDailyBoxes[idx], recipientAddress: recipAddr, creationHeight: liveHeight });
+      label = `DailyLimitVault Cold Master Sweep -> ${recipAddr.slice(0,12)}…`;
+    } else if (action === "social-veto") {
+      tx = KIT.buildEip12SocialOwnerTx({ walletBox: watchedSocialBoxes[idx], recipientAddress: recipAddr, creationHeight: liveHeight, vetoMode: true });
+      label = `SocialRecoveryWallet 1-Block Owner Instant Veto`;
+    } else {
+      tx = KIT.buildEip12SocialOwnerTx({ walletBox: watchedSocialBoxes[idx], recipientAddress: recipAddr, creationHeight: liveHeight, vetoMode: false });
+      label = `SocialRecoveryWallet Owner Sweep -> ${recipAddr.slice(0,12)}…`;
+    }
+    lastBuiltJson = JSON.stringify(tx, null, 2);
+    tnLog(`[1-Click EIP-12 Built ✔] ${label}\n${lastBuiltJson}`, "okt");
+    if (submitViaNautilus) {
+      if (!walletCtx) throw new Error("Connect Nautilus (Testnet) first before signing.");
+      const res = await KIT.signAndSubmitNautilus(tx);
+      tnLog(`[BROADCAST SUCCESS ✔] ${label}\n  TxId: ${res.txId}\n  Explorer: ${res.explorerUrl}`, "okt");
+      setTimeout(refreshTestnet, 3500);
+    }
+  } catch (e) {
+    tnLog(`[1-Click Spend Error] ${e.message}`, "badt");
+  }
+}
 
 function tnLog(msg, cls = "infot") {
   const el = document.getElementById("tnConsole");
@@ -264,7 +342,10 @@ async function refreshTestnet() {
       KIT.fetchUnspentBoxes(P2S_DAILY, apiBase, 10),
       KIT.fetchUnspentBoxes(P2S_SOCIAL, apiBase, 10)
     ]);
+    watchedDailyBoxes = dBoxes.items || [];
+    watchedSocialBoxes = sBoxes.items || [];
     renderP2SSummary(dBoxes.total, sBoxes.total);
+    renderLiveBoxesList();
     tnLog(`[Testnet Live ✔] Height #${st.height.toLocaleString()} (${st.apiBase}) · DailyLimitVault boxes=${dBoxes.total} · SocialRecoveryWallet boxes=${sBoxes.total}`, "okt");
     for (const b of dBoxes.items.slice(0, 3)) {
       tnLog(`  [DailyLimitVault Box] ${b.boxId.slice(0, 16)}… · ${(Number(b.value)/1e9).toFixed(4)} tERG · created @ #${b.creationHeight}`, "infot");

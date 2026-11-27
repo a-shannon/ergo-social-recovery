@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault Lab</title>
+  <style>
+    :root {
+      --bg: #070b14; --panel: #0f172a; --panel2: #151f38; --border: #253459;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --bad: #ef4444; --warn: #f59e0b; --violet: #a855f7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top center, #0e2e36 0%, var(--bg) 52%); color: var(--text); line-height: 1.55; }
+    header { padding: 34px 24px 24px; border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.9); }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .badge.green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.45); }
+    h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0; max-width: 820px; font-size: 15px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric .v { font-size: 21px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .metric .s { font-size: 12px; color: #86efac; }
+    main { max-width: 1120px; margin: 24px auto 52px; padding: 0 24px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .panel { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    h2 { margin: 0 0 8px; font-size: 20px; }
+    p.desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .box { font-family: var(--mono); font-size: 12px; background: #0a1020; border: 1px solid #1e2d4f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 10px; margin-bottom: 4px; text-transform: uppercase; }
+    input { width: 100%; background: #0a1020; border: 1px solid #293c66; border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 13.5px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn { border: none; border-radius: 8px; padding: 9px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--accent); color: #051324; }
+    .btn.ok { background: var(--ok); color: #03210e; }
+    .btn.bad { background: var(--bad); color: #fff; }
+    .btn.warn { background: var(--warn); color: #1f1302; }
+    .btn.purple { background: var(--violet); color: #fff; }
+    .btn.sec { background: #1e2d4f; color: #e2e8f0; }
+    .console { background: #060a13; border: 1px solid #1e2d4f; border-radius: 12px; padding: 13px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 250px; overflow-y: auto; margin-top: 12px; }
+    .okt { color: #86efac; } .badt { color: #fca5a5; } .infot { color: #7dd3fc; } .warnt { color: #fde68a; }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 20px; border-top: 1px solid var(--border); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
+      <span class="badge green">2 / 2 Byte-for-Byte Verified on ergo-6.0.3.jar</span>
+      <span class="badge">Seedless 2-of-3 Recovery · 1-Block Veto · AI-Agent Daily Cap · MIT</span>
+    </div>
+    <h1>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault</h1>
+    <p class="sub">
+      Simulate losing your seed phrase and recovering a 100 ERG smart wallet via 2-of-3 time-locked guardians (with 1-block Owner Veto against rogue collusion!), plus cap mobile/AI-agent hot-key spending inside <code>DailyLimitVault</code> (<code>284 B</code>).
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="k">SocialRecoveryWallet</div><div class="v">444 B · 0.15%</div><div class="s">2-of-3 timelock · zero instant theft</div></div>
+      <div class="metric"><div class="k">1-Block Owner Veto</div><div class="v">588 cost (0.06%)</div><div class="s">Cancels rogue recovery immediately</div></div>
+      <div class="metric"><div class="k">0-Sig Key Finalize</div><div class="v">328 cost (0.03%)</div><div class="s">0 B proof after 3-day timelock</div></div>
+      <div class="metric"><div class="k">DailyLimitVault</div><div class="v">284 B · 0.06%</div><div class="s">5 ERG/24h cap + Cold Master override</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid2">
+    <section class="panel">
+      <h2>1. Seedless 2-of-3 Social Recovery Wallet (100 ERG)</h2>
+      <p class="desc">Guardians can initiate a 3-day (`2,160`-block) key rotation—but can NEVER drain funds directly. Test rogue theft, 1-block Owner Veto, or 0-sig recovery finalization!</p>
+      <div class="box" id="wBox"></div>
+      <div class="row">
+        <button class="btn" onclick="initRec()">2-of-3 Guardians: Start 3-Day Recovery</button>
+        <button class="btn bad" onclick="rogueSteal()">Attack: Rogue 2-of-3 Instant Drain</button>
+        <button class="btn warn" onclick="ownerVeto()">Owner: 1-Block Instant Veto</button>
+        <button class="btn ok" onclick="finRec()">Past 3 Days: 0-Sig Key Finalize</button>
+        <button class="btn sec" onclick="resetW()">Reset</button>
+      </div>
+      <div class="console" id="wLog"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Daily-Limited Hot / AI-Agent Vault (5 ERG / 24h)</h2>
+      <p class="desc">Treasury holds <b>100 ERG</b>. Hot phone / AI-agent key is strictly capped to <b>5 ERG per 720 blocks (~24h)</b>. Try spending, hacking over-limit, advancing 24h, or sweeping with Cold Master Key!</p>
+      <div class="box" id="dBox"></div>
+      <label>Hot Spend Amount (ERG)</label>
+      <input id="hotAmt" type="number" value="3" min="0.5" max="100" step="0.5" />
+      <div class="row">
+        <button class="btn ok" onclick="hotSpend()">Hot Key / AI Agent: Spend</button>
+        <button class="btn" onclick="nextDay()">Advance +24h (+720 Blocks)</button>
+        <button class="btn purple" onclick="coldSweep()">Cold Master Key: Unlimited Sweep</button>
+        <button class="btn sec" onclick="resetD()">Reset</button>
+      </div>
+      <div class="console" id="dLog"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Open-Source Reference Lab · <a href="https://github.com/a-shannon/ergo-social-recovery">github.com/a-shannon/ergo-social-recovery</a> · <a href="https://a-shannon.github.io/">All Ergo Sigma v6 Labs</a> · MIT License
+</footer>
+
+<script>
+let owner = 'OriginalOwnerKey', proposed = 'OriginalOwnerKey', wPhase = 0;
+function log(id, m, c='infot') { const d=document.createElement('div'); d.className=c; d.textContent=m; document.getElementById(id).prepend(d); }
+function renderW() {
+  document.getElementById('wBox').innerHTML =
+    `Active Owner (R4): <b>${owner}</b> · Wallet: <b>100 ERG</b><br>` +
+    `State: <b>${wPhase === 0 ? 'NORMAL' : 'RECOVERY PENDING (3-DAY TIMELOCK -> ' + proposed + ')'}</b>`;
+}
+function initRec() {
+  if (wPhase !== 0) { log('wLog', '[REJECTED] Recovery already pending.', 'badt'); return; }
+  wPhase = 1; proposed = 'RecoveredNewKey_2026';
+  log('wLog', '[mode=1L · 2-of-3 Guardians ✔] Recovery initiated -> 100 ERG stays 100% locked inside wallet for 2,160 blocks (~3 days)! BlockCost = 1,536 (0.15%).', 'infot');
+  renderW();
+}
+function rogueSteal() {
+  log('wLog', '[REJECTED] Rogue 2-of-3 guardians tried draining 100 ERG to their own P2PK! mode=1L requires succ.propositionBytes == SELF.propositionBytes & succ.value >= SELF.value!', 'badt');
+}
+function ownerVeto() {
+  if (wPhase !== 1) { log('wLog', '[INFO] No pending recovery to veto.', 'infot'); return; }
+  wPhase = 0; proposed = owner;
+  log('wLog', '[mode=2L · 1-Block Owner Veto ✔] Real owner cancelled malicious recovery immediately! BlockCost = 588 (0.06%).', 'warnt');
+  renderW();
+}
+function finRec() {
+  if (wPhase !== 1) { log('wLog', '[REJECTED] Initiate 2-of-3 recovery first.', 'badt'); return; }
+  owner = proposed; wPhase = 0;
+  log('wLog', `[mode=3L · 0-Sig Key Finalize ✔] 3-day timelock elapsed with zero veto! R4 rotated to ${owner}. Proof = 0 B | BlockCost = 328 (0.03%).`, 'okt');
+  renderW();
+}
+function resetW() { owner='OriginalOwnerKey'; proposed='OriginalOwnerKey'; wPhase=0; document.getElementById('wLog').innerHTML=''; renderW(); }
+
+let dBal = 100.0, dSpent = 0.0, dDay = 1;
+function renderD() {
+  document.getElementById('dBox').innerHTML =
+    `Treasury Balance: <b>${dBal.toFixed(2)} ERG</b> · Window Day <b>#${dDay}</b><br>` +
+    `Hot Spent Today: <b>${dSpent.toFixed(2)} / 5.00 ERG</b> · Remaining Today: <b>${Math.max(0, 5 - dSpent).toFixed(2)} ERG</b>`;
+}
+function hotSpend() {
+  const amt = Number(document.getElementById('hotAmt').value || 3);
+  if (amt <= 0 || amt > dBal) { log('dLog', '[REJECTED] Invalid amount.', 'badt'); return; }
+  if (dSpent + amt > 5.0) {
+    log('dLog', `[REJECTED] Hacked hot key / runaway AI agent tried spending ${amt} ERG (total ${(dSpent+amt).toFixed(2)} > 5.00 ERG daily limit)! Treasury safe!`, 'badt');
+    return;
+  }
+  dBal -= amt; dSpent += amt;
+  log('dLog', `[mode=0L · proveDlog(hotPk) ✔] Spent ${amt.toFixed(2)} ERG (${dSpent.toFixed(2)} / 5.00 ERG used today). BlockCost = 598 (0.06%).`, 'okt');
+  renderD();
+}
+function nextDay() {
+  dDay += 1; dSpent = 0.0;
+  log('dLog', `[Rolling Window Reset] Advanced +720 blocks (~24h) -> Fresh 5.00 ERG allowance available! BlockCost = 592 (0.06%).`, 'infot');
+  renderD();
+}
+function coldSweep() {
+  const amt = dBal; dBal = 0;
+  log('dLog', `[mode=1L · proveDlog(coldMasterPk) ✔] Cold hardware key swept full ${amt.toFixed(2)} ERG instantaneously! BlockCost = 469 (0.05%).`, 'warnt');
+  renderD();
+}
+function resetD() { dBal=100.0; dSpent=0.0; dDay=1; document.getElementById('dLog').innerHTML=''; renderD(); }
+renderW();
+renderD();
+</script>
+</body>
+</html>

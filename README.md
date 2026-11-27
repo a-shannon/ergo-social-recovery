@@ -16,8 +16,20 @@ Both reference contracts are verified **100% byte-for-byte** against the officia
 ## Live Ergo Testnet + Nautilus EIP-12 Support
 
 Open [the live lab](https://a-shannon.github.io/ergo-social-recovery/) to:
-- Fetch live Ergo Testnet block height and watch real unspent boxes at both verified Testnet P2S addresses.
-- Connect **Nautilus** (hard-guarded to Testnet only) to build, sign, and broadcast real `DailyLimitVault` or `SocialRecoveryWallet` lock transactions with exact Sigma v6 registers — or export offline EIP-12 JSON without any wallet installed.
+- Fetch live Ergo Testnet block height and watch real unspent boxes at both verified Testnet P2S addresses (a live `DailyLimitVault` demo box is permanently visible in the watcher!).
+- Connect **Nautilus** (hard-guarded to Testnet only) for **1-click Lock, Hot Spend, Cold Master Sweep, 1-Block Owner Veto, and Owner Spend** — or export offline EIP-12 JSON without any wallet installed (all 1-click spend builders are verified end-to-end against Scala `SigmaPropVerifier 6.0.3` in `TestnetKitParitySpec`).
+
+### Verified Live On-Chain Ergo Testnet Execution (`ergo-6.0.8`)
+
+| Contract | Live On-Chain Action | Proof / Cost | Ergo Testnet Explorer |
+| :--- | :--- | :---: | :--- |
+| **`DailyLimitVault` (`284 B`)** | Lock `0.10 tERG` (cap `0.05 tERG / 720 blks`) + live watcher box | `56 B` / `403` | [`f08c274b…`](https://testnet.ergoplatform.com/en/transactions/f08c274b70ab4e26b0ea3bf01632d78133faeb670750fab4ff0df9a9bcdce278) |
+| **`DailyLimitVault` (`284 B`)** | **Bounded Hot Spend (`mode=0L`, `0.02 tERG`)** | `56 B` / `597` | [`67765438…`](https://testnet.ergoplatform.com/en/transactions/67765438682b7e8ec07b3ea332f0a447a9e5f3af8ae6478e82ba14974a7cde0e) |
+| **`DailyLimitVault` (`284 B`)** | **Cold Master Key Unlimited Sweep (`mode=1L`)** | `56 B` / `469` | [`4e53e22c…`](https://testnet.ergoplatform.com/en/transactions/4e53e22c6c12bb76619a2b8e6c223687a075f2675d8c9b1c55aa996f8a389296) |
+| **`SocialRecoveryWallet` (`444 B`)** | Lock `0.10 tERG` (`2-of-3` guardians, `2,160`-blk veto timelock) | `56 B` / `403` | [`8a74c5a6…`](https://testnet.ergoplatform.com/en/transactions/8a74c5a687da22ae6a7b95303f7fc442c402255ccee89c0432c508c736ec7a22) |
+| **`SocialRecoveryWallet` (`444 B`)** | **2-of-3 Guardian Recovery Init (`mode=1L`)** | `144 B` / `1,536` | [`fd47ca3e…`](https://testnet.ergoplatform.com/en/transactions/fd47ca3e214d4859956e9b4a50f0fc284a50f66f69b736b0cd1c2ec03719d32c) |
+| **`SocialRecoveryWallet` (`444 B`)** | **1-Block Owner Instant Veto (`mode=2L`)** | `56 B` / `588` | [`7e325d96…`](https://testnet.ergoplatform.com/en/transactions/7e325d96d11e9ba73ec263cb5ed9eff177a5d1cb461909714dfbc40d468e023b) |
+| **`SocialRecoveryWallet` (`444 B`)** | **Normal Owner Spend (`mode=0L`)** | `56 B` / `587` | [`6a3dc77a…`](https://testnet.ergoplatform.com/en/transactions/6a3dc77a3e38cbdba41f91aea2b4094ca8f903857fe71e748d91a9d91313eb09) |
 
 ---
 

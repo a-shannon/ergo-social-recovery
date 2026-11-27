@@ -19,17 +19,16 @@ Open [the live lab](https://a-shannon.github.io/ergo-social-recovery/) to:
 - Fetch live Ergo Testnet block height and watch real unspent boxes at both verified Testnet P2S addresses (a live `DailyLimitVault` demo box is permanently visible in the watcher!).
 - Connect **Nautilus** (hard-guarded to Testnet only) for **1-click Lock, Hot Spend, Cold Master Sweep, 1-Block Owner Veto, and Owner Spend** — or export offline EIP-12 JSON without any wallet installed (all 1-click spend builders are verified end-to-end against Scala `SigmaPropVerifier 6.0.3` in `TestnetKitParitySpec`).
 
-### Verified Live On-Chain Ergo Testnet Execution (`ergo-6.0.8`)
+### Verified On-Chain Ergo Testnet Execution (Mined & Confirmed in Blocks `#669,944` & `#669,946`)
 
-| Contract | Live On-Chain Action | Proof / Cost | Ergo Testnet Explorer |
-| :--- | :--- | :---: | :--- |
-| **`DailyLimitVault` (`284 B`)** | Lock `0.10 tERG` (cap `0.05 tERG / 720 blks`) + live watcher box | `56 B` / `403` | [`f08c274b…`](https://testnet.ergoplatform.com/en/transactions/f08c274b70ab4e26b0ea3bf01632d78133faeb670750fab4ff0df9a9bcdce278) |
-| **`DailyLimitVault` (`284 B`)** | **Bounded Hot Spend (`mode=0L`, `0.02 tERG`)** | `56 B` / `597` | [`67765438…`](https://testnet.ergoplatform.com/en/transactions/67765438682b7e8ec07b3ea332f0a447a9e5f3af8ae6478e82ba14974a7cde0e) |
-| **`DailyLimitVault` (`284 B`)** | **Cold Master Key Unlimited Sweep (`mode=1L`)** | `56 B` / `469` | [`4e53e22c…`](https://testnet.ergoplatform.com/en/transactions/4e53e22c6c12bb76619a2b8e6c223687a075f2675d8c9b1c55aa996f8a389296) |
-| **`SocialRecoveryWallet` (`444 B`)** | Lock `0.10 tERG` (`2-of-3` guardians, `2,160`-blk veto timelock) | `56 B` / `403` | [`8a74c5a6…`](https://testnet.ergoplatform.com/en/transactions/8a74c5a687da22ae6a7b95303f7fc442c402255ccee89c0432c508c736ec7a22) |
-| **`SocialRecoveryWallet` (`444 B`)** | **2-of-3 Guardian Recovery Init (`mode=1L`)** | `144 B` / `1,536` | [`fd47ca3e…`](https://testnet.ergoplatform.com/en/transactions/fd47ca3e214d4859956e9b4a50f0fc284a50f66f69b736b0cd1c2ec03719d32c) |
-| **`SocialRecoveryWallet` (`444 B`)** | **1-Block Owner Instant Veto (`mode=2L`)** | `56 B` / `588` | [`7e325d96…`](https://testnet.ergoplatform.com/en/transactions/7e325d96d11e9ba73ec263cb5ed9eff177a5d1cb461909714dfbc40d468e023b) |
-| **`SocialRecoveryWallet` (`444 B`)** | **Normal Owner Spend (`mode=0L`)** | `56 B` / `587` | [`6a3dc77a…`](https://testnet.ergoplatform.com/en/transactions/6a3dc77a3e38cbdba41f91aea2b4094ca8f903857fe71e748d91a9d91313eb09) |
+| Contract | Confirmed On-Chain Action | Block | Proof / Cost | Ergo Testnet Explorer |
+| :--- | :--- | :---: | :---: | :--- |
+| **Batch Lock** | Lock `DailyLimitVault` & `SocialRecoveryWallet` (`0.10 tERG` each) | **`#669,944`** | `56 B` / `403` | [`a1a0519d…`](https://testnet.ergoplatform.com/en/transactions/a1a0519ded94a61dd83ed962e86b536f2032878efd433137dc2a9807bb1f3828) |
+| **`DailyLimitVault` (`284 B`)** | **Bounded Hot Spend (`mode=0L`, `0.02 tERG`)** | **`#669,944`** | `56 B` / `597` | [`1e5afc11…`](https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c) |
+| **`DailyLimitVault` (`284 B`)** | **Cold Master Key Unlimited Sweep (`mode=1L`)** | **`#669,944`** | `56 B` / `469` | [`5ae4958b…`](https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04) |
+| **`SocialRecoveryWallet` (`444 B`)** | **2-of-3 Guardian Recovery Init (`mode=1L`)** | **`#669,946`** | `144 B` / `1,536` | [`3ba500b6…`](https://testnet.ergoplatform.com/en/transactions/3ba500b60d1addbc43f5fb472752aa19e9ae1a2e13f6feeedeb8c8caf9c1c1c1) |
+| **`SocialRecoveryWallet` (`444 B`)** | **1-Block Owner Instant Veto (`mode=2L`)** | **`#669,946`** | `56 B` / `588` | [`37d36d21…`](https://testnet.ergoplatform.com/en/transactions/37d36d21d4f0164ce30aa76206242c685f68674dc5699497bf952f7aae9ef24d) |
+| **`SocialRecoveryWallet` (`444 B`)** | **Normal Owner Spend (`mode=0L`)** | **`#669,946`** | `56 B` / `587` | [`cd895d85…`](https://testnet.ergoplatform.com/en/transactions/cd895d8549fdff2975b8e203e08f7a2a06e2dafc4430d8632f1d9bae82ed4bcf) |
 
 ---
 

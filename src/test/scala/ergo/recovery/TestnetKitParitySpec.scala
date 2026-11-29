@@ -75,7 +75,7 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
     }
   }
 
-  "ergo-testnet-kit.js v1.2.0" should
+  "ergo-testnet-kit.js v1.2.1" should
     "match official Scala sigma-state 6.0.3 ValueSerializer & ErgoAddressEncoder 100% byte-for-byte via Node.js" in {
       val kitPath = Paths.get("docs", "ergo-testnet-kit.js").toAbsolutePath
       assume(Files.exists(kitPath), s"Skipping Node.js parity test: $kitPath not present")
@@ -218,6 +218,8 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
          |const finTx  = kit.buildEip12SocialFinalizeTx({ walletBox: socialBox, creationHeight: $finH });
          |console.log(JSON.stringify({
          |  kitVer: kit.VERSION,
+         |  pubNode: kit.DEFAULT_PUBLIC_NODE,
+         |  hasByTok: String(typeof kit.fetchUnspentByTokenId === 'function'),
          |  hotExt0: hotTx.inputs[0].extension['0'],
          |  hotOut0Val: hotTx.outputs[0].value,
          |  hotOut0R6: hotTx.outputs[0].additionalRegisters.R6,
@@ -241,7 +243,9 @@ class TestnetKitParitySpec extends AnyFlatSpec with Matchers {
 
     val jsOut = Seq("node", "-e", jsSpendCode, kitPath.toString).!!.trim
     def field(k: String): String = s""""$k":"([^"]+)"""".r.findFirstMatchIn(jsOut).get.group(1)
-    field("kitVer") shouldBe "1.2.0"
+    field("kitVer") shouldBe "1.2.1"
+    field("pubNode") shouldBe "http://176.9.15.237:9052"
+    field("hasByTok") shouldBe "true"
 
     val (cHot, _) = verifyJsSpend(
       box = dailyBox,

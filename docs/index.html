@@ -63,18 +63,18 @@
   <div class="wrap">
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
-      <span class="badge green">5 / 5 Mined On-Chain Testnet Proofs (#669,944 &amp; #669,946)</span>
-      <span class="badge live">Smart-Wallet Mini-dApp · ergo-testnet-kit.js v1.2.0</span>
+      <span class="badge green">8-Gate Hardened · 5 / 5 Mined v1.0 Proofs (#669,944–946)</span>
+      <span class="badge live">Smart-Wallet Mini-dApp · ergo-testnet-kit.js v1.2.1</span>
       <span class="badge">Pure-JS ↔ Scala SigmaPropVerifier Verified (4/4 Spend Txs) · MIT</span>
     </div>
     <h1>Ergo Social Recovery — Seedless Smart Wallet &amp; Daily Limit Vault</h1>
     <p class="sub">
-      Simulate losing your seed phrase and recovering a 100 ERG smart wallet via 2-of-3 time-locked guardians (with 1-block Owner Veto against rogue collusion!), cap hot/AI-agent spending inside <code>DailyLimitVault</code> (<code>284 B</code>), and <strong>deploy real boxes directly onto Ergo Testnet via Nautilus EIP-12</strong>!
+      Simulate losing your seed phrase and recovering a 100 ERG smart wallet via 2-of-3 time-locked guardians (with 1-block Owner Veto against rogue collusion!), cap hot/AI-agent spending inside <code>DailyLimitVault</code> (<code>492 B</code>), and <strong>deploy real boxes directly onto Ergo Testnet via Nautilus EIP-12</strong>!
     </p>
     <div class="metrics">
-      <div class="metric"><div class="k">SocialRecoveryWallet</div><div class="v">444 B · 0.15%</div><div class="s">2-of-3 timelock · zero instant theft</div></div>
-      <div class="metric"><div class="k">1-Block Owner Veto</div><div class="v">588 cost (0.06%)</div><div class="s">Cancels rogue recovery immediately</div></div>
-      <div class="metric"><div class="k">DailyLimitVault</div><div class="v">284 B · 0.06%</div><div class="s">5 ERG/24h cap + Cold Master override</div></div>
+      <div class="metric"><div class="k">SocialRecoveryWallet</div><div class="v">677 B · 0.19%</div><div class="s">2-of-3 timelock · solo 0-sig finalize</div></div>
+      <div class="metric"><div class="k">1-Block Owner Veto</div><div class="v">661 cost (0.07%)</div><div class="s">Cancels rogue recovery immediately</div></div>
+      <div class="metric"><div class="k">DailyLimitVault</div><div class="v">492 B · 0.08%</div><div class="s">5 ERG/24h cap · single-vault-per-tx</div></div>
       <div class="metric"><div class="k">Live Ergo Testnet</div><div class="v" id="liveHeightMetric">Connecting…</div><div class="s" id="liveSourceMetric">api-testnet.ergoplatform.com</div></div>
     </div>
   </div>
@@ -83,14 +83,14 @@
 <main>
   <!-- LIVE TESTNET + NAUTILUS EIP-12 PANEL -->
   <section class="panel live-panel">
-    <h2>Live Ergo Testnet Smart-Wallet Mini-dApp (<code>ergo-testnet-kit.js</code> v1.2.0 · Zero Backend)</h2>
+    <h2>Live Ergo Testnet Smart-Wallet Mini-dApp (<code>ergo-testnet-kit.js</code> v1.2.1 · Zero Backend)</h2>
     <p class="desc">
-      Powered by <code>ergo-testnet-kit.js v1.2.0</code> (multi-endpoint auto-failover, stale-indexer lag detection, and 4/4 EIP-12 spend builders proven against Scala <code>SigmaPropVerifier 6.0.3</code> in CI).
+      Powered by <code>ergo-testnet-kit.js v1.2.1</code> (multi-endpoint auto-failover, stale-indexer lag detection, <code>fetchUnspentByTokenId</code>, and 4/4 EIP-12 spend builders proven against Scala <code>SigmaPropVerifier 6.0.3</code> in CI).
       Watch live boxes, monitor each vault's <strong>24h rolling quota gauge</strong> &amp; <strong>Guardian Ring timelock</strong>, and execute 1-click Hot Spends, Cold Sweeps, 1-Block Vetoes, or permissionless <strong>0-Sig Finalize</strong> via Nautilus (Mainnet hard-blocked).
     </p>
     <div id="staleBanner" class="stale-banner"></div>
     <div class="proof-strip">
-      <b style="color:#86efac;">✔ Verified Mined Testnet Proofs:</b>
+      <b style="color:#86efac;">✔ Verified Mined Testnet Proofs (v1.0 Baseline):</b>
       <a href="https://testnet.ergoplatform.com/en/transactions/1e5afc114c27530da4f5e0607c5627adc1d320a455f21f30c864a31e5e0ecd7c" target="_blank" rel="noopener">Hot Spend (#669,944) ↗</a> ·
       <a href="https://testnet.ergoplatform.com/en/transactions/5ae4958b2cc07ef546a19a7575d0119438ba98fff2630d5f0882fbb469fb5f04" target="_blank" rel="noopener">Cold Sweep (#669,944) ↗</a> ·
       <a href="https://testnet.ergoplatform.com/en/transactions/3ba500b60d1addbc43f5fb472752aa19e9ae1a2e13f6feeedeb8c8caf9c1c1c1" target="_blank" rel="noopener">2-of-3 Init (#669,946) ↗</a> ·
@@ -100,11 +100,12 @@
 
     <div class="grid2" style="margin-top:12px;">
       <div>
-        <label>Ergo Testnet Local Node or Explorer API (Auto-Failover Picks Highest Tip)</label>
+        <label>Ergo Testnet Local Node, Public 6.1.3 Node, or Explorer API (Auto-Failover Picks Highest Tip)</label>
         <input id="tnApiUrl" value="https://api-testnet.ergoplatform.com" />
         <div class="row">
           <button class="btn" onclick="refreshTestnet()">Auto-Sync Highest Endpoint &amp; Watch Boxes</button>
-          <button class="btn sec" onclick="useLocalNode()">Use Local Node (127.0.0.1:9052)</button>
+          <button class="btn sec" onclick="usePublicNode()">Public 6.1.3 Node (176.9.15.237:9052)</button>
+          <button class="btn sec" onclick="useLocalNode()">Local Node (127.0.0.1:9052)</button>
           <button class="btn ok" onclick="connectNautilusWallet()">Connect Nautilus (Testnet Only)</button>
         </div>
         <div class="box" id="walletStatusBox" style="margin-top:12px;">
@@ -113,7 +114,7 @@
       </div>
 
       <div>
-        <label>Verified Testnet P2S Contracts (Compiled on ergo-6.0.3.jar · treeVersion=3)</label>
+        <label>Verified Hardened Testnet P2S Contracts (Sigma v6 · treeVersion=3)</label>
         <div class="box" id="p2sSummaryBox"></div>
       </div>
     </div>
@@ -123,8 +124,8 @@
       <div>
         <label>Contract to Fund on Testnet</label>
         <select id="tnContract" onchange="toggleContractFields()">
-          <option value="daily">DailyLimitVault (284 B · Hot Cap + Cold Override)</option>
-          <option value="social">SocialRecoveryWallet (444 B · 2-of-3 Guardians + Veto)</option>
+          <option value="daily">DailyLimitVault (492 B · Hot Cap + Cold Override)</option>
+          <option value="social">SocialRecoveryWallet (677 B · 2-of-3 Guardians + Veto)</option>
         </select>
       </div>
       <div>
@@ -221,15 +222,15 @@
 
 <script src="./ergo-testnet-kit.js"></script>
 <script>
-// Exact ergo-6.0.3.jar verified Sigma v6 (treeVersion = 3) ErgoTree bytes:
+// Exact hardened Sigma v6 (treeVersion = 3) ErgoTree bytes:
 const CONTRACTS = {
   social: {
-    name: "SocialRecoveryWallet (444 B)",
-    treeHex: "1bb903180404040804020506040006010004040402050005040502050004000502010001000506050204060400058092f401050005000100d80ad601e4c6a70513d602e4c6a70711d603eded92b17201730093b17202730192b1a57302d604e5e300057303d605e4c6a70407d606b27202730400d6079fdb6a01dd7305d608b27202730600d609b27202730700d60ae4c6a70607eb02eb02ea02d1ed7203ec93720473089372047309cd72059595eded7203937204730a937206730bd802d60bb2a5730c00d60ce5c6720b06077207ededededededed93c2720bc2a792c1720bc1a793db6308720bdb6308a793e5c6720b04077207720593e5c6720b0513830007720194720c720794720c720593e5c6720b0711830005830405730d720972089a7ea3057208730e987d720904ad7201d9010b07cd720bd1730fd195edededed720393720473109372067311927ea305b2720273120094720a7207d801d60bb2a5731300edededededed93c2720bc2a792c1720b99c1a7731493db6308720bdb6308a793e5c6720b04077207720a93e5c6720b0513830007720193e5c6720b06077207720a93e5c6720b071183000583040573157209720873167317"
+    name: "SocialRecoveryWallet (677 B)",
+    treeHex: "1ba2052804040420040804020601000506040005010402050004040500040605000500050404020502050004020502050205c0944005feffffff0f040005020100010005060502050005feffffff0f05809bee02040204040400058092f401050005000100d80dd601e4c6a70513d602b17201d603e4c6a70711d604ededed9272027300907202730193b17203730292b1a57303d605e4c6a70407d6069fdb6a01dd7304d607e5e300057305d608c2a7d609957204b272037306007307d60a957204b272037308007309d60b957204b27203730a00730bd60c957204b27203730c00730dd60de4c6a70607eb02eb02ea02d1eded72049472057206ec937207730e937207730fcd72059595ededededededededed720493b1b5a4d9010e6393c2720e7208731093720773119372097312af7201d9010e07ed94720e720693b1b57201d9011007937210720e731392720a731490720a7e72020592720b731590720b7316907ea305997317720bd802d60eb2a5731800d60fe5c6720e06077206edededededededededed93c2720e720892c1720ec1a793db6308720edb6308a7e6c6720e040793e4c6720e04077205e6c6720e051393e4c6720e0513720194720f720694720f7205e6c6720e071193e4c6720e07118304057319720a720b9a7ea305720b731a987d720a04ad7201d9010e07cd720ed1731bd195ededededededededed7204937207731c937209731d91720c731e90720c731f927ea305720c94720d720692c1a7732093b1a4732190b1a57322d801d60eb2a5732300edededededededededed93c2720e720892c1720e99c1a7732493db6308720edb6308a7e6c6720e040793e4c6720e0407720de6c6720e051393e4c6720e05137201e6c6720e060793e4c6720e0607720de6c6720e071193e4c6720e07118304057325720a720b73267327"
   },
   daily: {
-    name: "DailyLimitVault (284 B)",
-    treeHex: "1b99020d040a040205000404040204000408050004000406050001000502d809d601e4c6a70611d602ed93b17201730092b1a57301d603e5e300057302d604b27201730300d605b27201730400d606b27201730500d607b27201730600d608e4c6a70407d609e4c6a70507eb02ea02d195ed72029372037307d806d60ab2a5730800d60bc1720ad60c99c1a7720bd60d7ea305d60e92720d9a72047205d60f95720e720c9ab27201730900720cededededededed91720c730a90720f720693c2720ac2a792720b720793db6308720adb6308a793e5c6720a0407db6a01dd720893e5c6720a0507db6a01dd720993e5c6720a06118300058305057206720595720e720d7204720f7207730bcd7208ea02d1ed7202937203730ccd7209"
+    name: "DailyLimitVault (492 B)",
+    treeHex: "1be9031d040a040205000601000400050004020500040405000406050004080500040205000500058080b4ccd4dfc603050205c09440050005feffffff0f05000580897a058080b4ccd4dfc6030400050001000502d80cd601e4c6a70611d602ed93b17201730092b1a57301d603c2a7d604e5e300057302d605e4c6a70407d6069fdb6a01dd7303d607e4c6a70507d608957202b272017304007305d609957202b272017306007307d60a957202b272017308007309d60b957202b27201730a00730bd60c957202b27201730c00730deb02ea02d195edededededededededededededed720293b1b5a4d9010d6393c2720d7203730e937204730f94720572069472077206917208731090720873119272097312907209731392720a731490720a731592720b731690720b720892720c731790720c7318d806d60db2a5731900d60ec1720dd60f99c1a7720ed6107ea305d6119272109a720a7209d612957211720f9a720b720fededededededededededed91720f731a90720f7208907212720893c2720d720392720e720c93db6308720ddb6308a7e6c6720d040793e4c6720d04077205e6c6720d050793e4c6720d05077207e6c6720d061193e4c6720d0611830505720872099572117210720a7212720c731bcd7205ea02d1eded72029472077206937204731ccd7207"
   }
 };
 
@@ -244,6 +245,20 @@ let watchedSocialBoxes = [];
 
 function useLocalNode() {
   document.getElementById("tnApiUrl").value = KIT.DEFAULT_LOCAL_NODE;
+  refreshTestnet();
+}
+
+function usePublicNode() {
+  const staleEl = document.getElementById("staleBanner");
+  if (typeof location !== "undefined" && location.protocol === "https:") {
+    staleEl.style.display = "block";
+    staleEl.innerHTML =
+      `<b>⚠ HTTPS Mixed Content Restriction:</b> Browsers block plain-HTTP <code>${KIT.DEFAULT_PUBLIC_NODE}</code> from <code>https://</code> pages (GitHub Pages). ` +
+      `Use <b>Local Node (127.0.0.1:9052)</b> (W3C Secure Context, works from HTTPS!) or open <code>docs/index.html</code> locally to query the Public 6.1.3 Node directly.`;
+    tnLog(`[Mixed Content Warning] Plain-HTTP ${KIT.DEFAULT_PUBLIC_NODE} is blocked on HTTPS origins; use Local Node (127.0.0.1:9052) or open docs/index.html locally.`, "warnt");
+    return;
+  }
+  document.getElementById("tnApiUrl").value = KIT.DEFAULT_PUBLIC_NODE;
   refreshTestnet();
 }
 
@@ -371,10 +386,10 @@ function tnLog(msg, cls = "infot") {
 function renderP2SSummary(dailyCount = "?", socialCount = "?") {
   const exp = KIT.TESTNET_EXPLORER_WEB;
   document.getElementById("p2sSummaryBox").innerHTML =
-    `<b>DailyLimitVault (284 B)</b> · Live Testnet boxes: <b>${dailyCount}</b> · ` +
+    `<b>DailyLimitVault (492 B)</b> · Live Testnet boxes: <b>${dailyCount}</b> · ` +
     `<a href="${exp}/addresses/${P2S_DAILY}" target="_blank" rel="noopener">Explorer ↗</a><br>` +
     `<span style="color:#94a3b8">${P2S_DAILY.slice(0, 46)}…${P2S_DAILY.slice(-14)}</span><br><br>` +
-    `<b>SocialRecoveryWallet (444 B)</b> · Live Testnet boxes: <b>${socialCount}</b> · ` +
+    `<b>SocialRecoveryWallet (677 B)</b> · Live Testnet boxes: <b>${socialCount}</b> · ` +
     `<a href="${exp}/addresses/${P2S_SOCIAL}" target="_blank" rel="noopener">Explorer ↗</a><br>` +
     `<span style="color:#94a3b8">${P2S_SOCIAL.slice(0, 46)}…${P2S_SOCIAL.slice(-14)}</span>`;
 }
@@ -396,18 +411,23 @@ function toggleContractFields() {
 async function refreshTestnet() {
   const inputBase = document.getElementById("tnApiUrl").value.trim() || KIT.DEFAULT_TESTNET_API;
   const staleEl = document.getElementById("staleBanner");
+  const isHttps = typeof location !== "undefined" && location.protocol === "https:";
+  const candidates = isHttps
+    ? [inputBase, KIT.DEFAULT_LOCAL_NODE, KIT.DEFAULT_TESTNET_API]
+    : [inputBase, KIT.DEFAULT_LOCAL_NODE, KIT.DEFAULT_PUBLIC_NODE, KIT.DEFAULT_TESTNET_API];
   try {
-    const st = await KIT.fetchBestNetworkState([inputBase, KIT.DEFAULT_LOCAL_NODE, KIT.DEFAULT_TESTNET_API]);
+    const st = await KIT.fetchBestNetworkState(candidates);
     const activeBase = st.apiBase;
     liveHeight = st.height;
+    const behindTip = st.isStale || (st.source === "explorer" && st.height < 669944);
     document.getElementById("liveHeightMetric").textContent = `#${st.height.toLocaleString()}`;
-    document.getElementById("liveSourceMetric").textContent = `${st.source}${st.isStale ? " · LAGGING" : " · LIVE"} · ${activeBase.replace(/^https?:\/\//, "")}`;
-    if (st.isStale) {
+    document.getElementById("liveSourceMetric").textContent = `${st.source}${behindTip ? " · LAGGING" : " · LIVE"} · ${activeBase.replace(/^https?:\/\//, "")}`;
+    if (behindTip) {
       staleEl.style.display = "block";
       staleEl.innerHTML =
-        `<b>⚠ Public Testnet Indexer Lag Detected (${st.lagMinutes} min behind real chain tip):</b> ` +
-        `<code>${activeBase}</code> is currently at <code>#${st.height.toLocaleString()}</code>. ` +
-        `If you run a synced local Ergo Testnet node on <code>127.0.0.1:9052</code>, click <b>Use Local Node</b> above for live tip boxes — transactions mined on active tip nodes (e.g. blocks <code>#669,944+</code>) appear automatically once Explorer catches up.`;
+        `<b>⚠ Public Testnet Indexer Lag Detected (${st.lagMinutes != null ? st.lagMinutes + " min behind" : "behind #669,944 tip"}):</b> ` +
+        `<code>${activeBase}</code> is stalled at <code>#${st.height.toLocaleString()}</code> (public Explorer lags live Ergo 6.1.3 Testnet). ` +
+        `Click <b>Local Node (127.0.0.1:9052)</b> (works from HTTPS via W3C Secure Context) or open <code>docs/index.html</code> locally and click <b>Public 6.1.3 Node (176.9.15.237:9052)</b>.`;
     } else {
       staleEl.style.display = "none";
     }
@@ -550,7 +570,7 @@ function renderW() {
 function initRec() {
   if (wPhase !== 0) { log('wLog', '[REJECTED] Recovery already pending.', 'badt'); return; }
   wPhase = 1; proposed = 'RecoveredNewKey_2026';
-  log('wLog', '[mode=1L · 2-of-3 Guardians ✔] Recovery initiated -> 100 ERG stays 100% locked inside wallet for 2,160 blocks (~3 days)! BlockCost = 1,536 (0.15%).', 'infot');
+  log('wLog', '[mode=1L · 2-of-3 Guardians ✔] Recovery initiated -> 100 ERG stays 100% locked inside wallet for 2,160 blocks (~3 days)! BlockCost = 1,898 (0.19%).', 'infot');
   renderW();
 }
 function rogueSteal() {
@@ -559,13 +579,13 @@ function rogueSteal() {
 function ownerVeto() {
   if (wPhase !== 1) { log('wLog', '[INFO] No pending recovery to veto.', 'infot'); return; }
   wPhase = 0; proposed = owner;
-  log('wLog', '[mode=2L · 1-Block Owner Veto ✔] Real owner cancelled malicious recovery immediately! BlockCost = 588 (0.06%).', 'warnt');
+  log('wLog', '[mode=2L · 1-Block Owner Veto ✔] Real owner cancelled malicious recovery immediately! BlockCost = 661 (0.07%).', 'warnt');
   renderW();
 }
 function finRec() {
   if (wPhase !== 1) { log('wLog', '[REJECTED] Initiate 2-of-3 recovery first.', 'badt'); return; }
   owner = proposed; wPhase = 0;
-  log('wLog', `[mode=3L · 0-Sig Key Finalize ✔] 3-day timelock elapsed with zero veto! R4 rotated to ${owner}. Proof = 0 B | BlockCost = 328 (0.03%).`, 'okt');
+  log('wLog', `[mode=3L · 0-Sig Key Finalize ✔] 3-day timelock elapsed with zero veto! R4 rotated to ${owner} (solo INPUTS.size == 1). Proof = 0 B | BlockCost = 445 (0.04%).`, 'okt');
   renderW();
 }
 function resetW() { owner='OriginalOwnerKey'; proposed='OriginalOwnerKey'; wPhase=0; document.getElementById('wLog').innerHTML=''; renderW(); }
@@ -584,17 +604,17 @@ function hotSpend() {
     return;
   }
   dBal -= amt; dSpent += amt;
-  log('dLog', `[mode=0L · proveDlog(hotPk) ✔] Spent ${amt.toFixed(2)} ERG (${dSpent.toFixed(2)} / 5.00 ERG used today). BlockCost = 598 (0.06%).`, 'okt');
+  log('dLog', `[mode=0L · proveDlog(hotPk) ✔] Spent ${amt.toFixed(2)} ERG (${dSpent.toFixed(2)} / 5.00 ERG used today; single-vault-per-tx). BlockCost = 848 (0.08%).`, 'okt');
   renderD();
 }
 function nextDay() {
   dDay += 1; dSpent = 0.0;
-  log('dLog', `[Rolling Window Reset] Advanced +720 blocks (~24h) -> Fresh 5.00 ERG allowance available! BlockCost = 592 (0.06%).`, 'infot');
+  log('dLog', `[Rolling Window Reset] Advanced +720 blocks (~24h) -> Fresh 5.00 ERG allowance available! BlockCost = 846 (0.08%).`, 'infot');
   renderD();
 }
 function coldSweep() {
   const amt = dBal; dBal = 0;
-  log('dLog', `[mode=1L · proveDlog(coldMasterPk) ✔] Cold hardware key swept full ${amt.toFixed(2)} ERG instantaneously! BlockCost = 469 (0.05%).`, 'warnt');
+  log('dLog', `[mode=1L · proveDlog(coldMasterPk) ✔] Cold hardware key swept full ${amt.toFixed(2)} ERG instantaneously! BlockCost = 632 (0.06%).`, 'warnt');
   renderD();
 }
 function resetD() { dBal=100.0; dSpent=0.0; dDay=1; document.getElementById('dLog').innerHTML=''; renderD(); }
